@@ -29,6 +29,7 @@ const about = readJson("src/data/about.json");
 const spotOn = readJson("src/data/spot-on-caricature.json");
 const commission = readJson("src/data/commission.json");
 const contact = readJson("src/data/contact.json");
+const posts = readJson("src/data/posts.json");
 
 /**
  * Structured data for the prices page. This is emitted into the *static* head rather
@@ -86,11 +87,33 @@ const ROUTES = [
   { slug: "styles", title: commission.seoTitle, description: commission.seoDescription, jsonLd: commissionJsonLd() },
   // New page: Contact & Book, where the navbar's "Contact / Book" leads.
   { slug: "contact", title: contact.seoTitle, description: contact.seoDescription },
+  // The blog and each post get real files too: the catch-all in netlify.toml answers
+  // 404 for anything without one, so a post with no file here would be a 404 page.
+  {
+    slug: "blog",
+    title: "Blog | I Do Art Studios",
+    description: "Caricature ideas, event stories and gift inspiration from I Do Art Studios in Lagos, Nigeria.",
+    // Nothing to index until there are posts — an empty list page is thin content.
+    inSitemap: posts.length > 0,
+  },
+  ...posts.map((post) => ({
+    slug: `blog/${post.slug}`,
+    title: `${post.title} | I Do Art Studios`,
+    description: post.excerpt,
+  })),
 ];
 
 const template = readFileSync(path.join(DIST, "index.html"), "utf8");
 
-function replaceHead(html, { title, description, url }) {
+const escapeAttr = (text) =>
+  String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function replaceHead(html, meta) {
+  // CMS text (post titles especially) can contain quotes that would end the attribute.
+  // "$" is doubled so String.replace doesn't read "$&" etc. as a replacement pattern.
+  const title = escapeAttr(meta.title).replace(/\$/g, "$$$$");
+  const description = escapeAttr(meta.description).replace(/\$/g, "$$$$");
+  const { url } = meta;
   let out = html;
   out = out.replace(/<title>.*?<\/title>/s, `<title>${title}</title>`);
   out = out.replace(
@@ -122,9 +145,22 @@ for (const route of ROUTES) {
   console.log(`Generated static SEO head for: /${route.slug}/`);
 }
 
+// 404 page — netlify.toml's catch-all serves this with a 404 status for every unknown
+// URL. React still renders the NotFound route; this file just carries a matching head
+// (no canonical pointing at the homepage, and noindex for good measure).
+const notFound = replaceHead(template, {
+  title: "Page not found | I Do Art Studios",
+  description: "This page has moved or no longer exists.",
+  url: SITE_URL,
+})
+  .replace(/\s*<link rel="canonical" href=".*?" \/>/, "")
+  .replace(/<meta name="robots" content=".*?" \/>/, '<meta name="robots" content="noindex" />');
+writeFileSync(path.join(DIST, "404.html"), notFound);
+console.log("Generated 404.html");
+
 // Sitemap — lists every real, indexable URL explicitly so Google doesn't have to
 // discover them purely through internal links or a (possibly stale) old sitemap.
-const urls = ["/", ...ROUTES.map((r) => `/${r.slug}/`)];
+const urls = ["/", ...ROUTES.filter((r) => r.inSitemap !== false).map((r) => `/${r.slug}/`)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join("\n")}
