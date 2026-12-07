@@ -3,11 +3,14 @@ import type { SiteData } from "../../types";
 import ClientLogos from "./ClientLogos";
 import { InstagramIcon, MailIcon, PhoneIcon } from "./ContactIcons";
 import { formatPhone, instagramHandle, telLink } from "../../lib/contact";
+import { useHydrated } from "../../lib/hydration";
 
 const site = siteData as SiteData;
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  // The prerendered page carries the build's year; the visitor's clock takes over
+  // once the page is live, so a new year never waits for the next deploy.
+  const year = useHydrated() ? new Date().getFullYear() : __BUILD_YEAR__;
 
   return (
     <footer id="contact" className="border-t border-pink-100 bg-white">

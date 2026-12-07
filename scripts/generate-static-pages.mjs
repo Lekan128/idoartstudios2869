@@ -1,24 +1,35 @@
 // Runs after `vite build` (see package.json "postbuild"). This is a client-rendered
-// SPA, so without this step every route would serve the *same* <title>/meta tags
-// (the homepage's) baked into dist/index.html — fine for the homepage, but wrong for
-// a page whose entire SEO value is a distinct, keyword-specific <title>/description.
-// Search engines that don't execute JS (and social-share crawlers, which never do)
-// only ever see this static HTML.
+// SPA, so without this step every route would serve the same empty shell with the
+// homepage's <title>/meta baked into dist/index.html. For each route this writes a
+// real HTML file with that page's own <head> AND its rendered body text, so search
+// engines and social-share crawlers that don't execute JS still see the real page.
 //
-// This does NOT prerender the page body — React still renders the real content
-// client-side. It only swaps the <head> so each route has its own crawlable meta,
-// which is the part a plain SPA build can't give you per-route.
+// In the browser, main.tsx hydrates this HTML: React adopts it instead of redrawing
+// it. Anything that depends on the visitor (a saved order, today's date) renders the
+// build's value first and switches straight after; see src/lib/hydration.ts.
 //
-// Netlify note: this relies on real files taking precedence over the SPA catch-all
-// redirect in netlify.toml (Netlify's default behavior — an existing file at the
-// requested path is served before any redirect rule runs).
+// Netlify note: this relies on real files taking precedence over the 404 catch-all
+// in netlify.toml (Netlify's default behavior — an existing file at the requested
+// path is served before any redirect rule runs).
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DIST = path.join(ROOT, "dist");
+
+// The server build of src/entry-server.tsx (see package.json "build"). Each page's
+// body is rendered into its HTML so crawlers see the real text without running JS.
+const { render } = await import(pathToFileURL(path.join(ROOT, "dist-ssr", "entry-server.js")).href);
+
+const ROOT_DIV = '<div id="root"></div>';
+
+function withBody(html, url) {
+  if (!html.includes(ROOT_DIV)) throw new Error(`No ${ROOT_DIV} in the built index.html`);
+  // A function replacement, so "$" in page text is never read as a replacement pattern.
+  return html.replace(ROOT_DIV, () => `<div id="root">${render(url)}</div>`);
+}
 const SITE_URL = "https://idoartstudios.com.ng";
 
 function readJson(rel) {
@@ -137,22 +148,26 @@ function replaceHead(html, meta) {
 
 for (const route of ROUTES) {
   const url = `${SITE_URL}/${route.slug}/`;
-  let html = replaceHead(template, { title: route.title, description: route.description, url });
+  let html = withBody(replaceHead(template, { title: route.title, description: route.description, url }), `/${route.slug}/`);
   if (route.jsonLd) html = html.replace("</head>", `  ${route.jsonLd}\n  </head>`);
   const dir = path.join(DIST, route.slug);
   mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, "index.html"), html);
-  console.log(`Generated static SEO head for: /${route.slug}/`);
+  console.log(`Generated static page for: /${route.slug}/`);
 }
+
+// The homepage last: everything above reads the un-rendered template from this file.
+writeFileSync(path.join(DIST, "index.html"), withBody(template, "/"));
+console.log("Generated static page for: /");
 
 // 404 page — netlify.toml's catch-all serves this with a 404 status for every unknown
 // URL. React still renders the NotFound route; this file just carries a matching head
 // (no canonical pointing at the homepage, and noindex for good measure).
-const notFound = replaceHead(template, {
+const notFound = withBody(replaceHead(template, {
   title: "Page not found | I Do Art Studios",
   description: "This page has moved or no longer exists.",
   url: SITE_URL,
-})
+}), "/404/")
   .replace(/\s*<link rel="canonical" href=".*?" \/>/, "")
   .replace(/<meta name="robots" content=".*?" \/>/, '<meta name="robots" content="noindex" />');
 writeFileSync(path.join(DIST, "404.html"), notFound);

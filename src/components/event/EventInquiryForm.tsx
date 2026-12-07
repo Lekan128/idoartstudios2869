@@ -17,6 +17,7 @@ import {
 import type { BookingLength, EventField, EventInquiry } from "../../lib/event";
 import { orderReference, whatsappLink } from "../../lib/commission";
 import { track } from "../../lib/analytics";
+import { useHydrated } from "../../lib/hydration";
 import WhatsAppIcon from "../layout/WhatsAppIcon";
 
 interface Props {
@@ -94,7 +95,10 @@ export default function EventInquiryForm({ data, site, plan, onPlanChange }: Pro
   const [fields, setFields] = useState<Omit<EventInquiry, "plan">>(EMPTY_INQUIRY);
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
-  const [reference] = useState(() => orderReference("EVT"));
+  // Random, so it's left out of the prerendered page (see lib/hydration.ts).
+  const hydrated = useHydrated();
+  const [generatedRef] = useState(() => orderReference("EVT"));
+  const reference = hydrated ? generatedRef : "";
   const started = useRef(false);
   const sentHeading = useRef<HTMLHeadingElement>(null);
 
@@ -274,7 +278,7 @@ export default function EventInquiryForm({ data, site, plan, onPlanChange }: Pro
               id="event-date"
               name="date"
               type="date"
-              min={todayIso()}
+              min={hydrated ? todayIso() : undefined /* the visitor's today, not the build's */}
               value={fields.date}
               onChange={(e) => set("date", e.target.value)}
               onBlur={() => blur("date")}

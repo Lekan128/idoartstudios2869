@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
+import { useReducedMotion } from "../../lib/hydration";
 
 interface Props {
   images: { image: string; alt: string }[];
@@ -17,10 +18,6 @@ const ROTATE_MS = 4000;
 /** Matches the slide transition below. */
 const SLIDE_MS = 700;
 
-function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
-}
-
 /**
  * The example photos on a plan card. They slide forward every few seconds —
  * always forward: a copy of the first photo sits at the end, and once it has
@@ -36,7 +33,7 @@ export default function PlanPhotos({ images, planName, badge, stagger, paused, o
 
   const [pos, setPos] = useState(0);
   const [animate, setAnimate] = useState(true);
-  const [reducedMotion] = useState(prefersReducedMotion);
+  const reducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const hold = useRef({ hover: false, offscreen: true });
 

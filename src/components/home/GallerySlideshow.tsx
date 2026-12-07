@@ -4,6 +4,7 @@ import homeData from "../../data/home.json";
 import galleryData from "../../data/gallery.json";
 import type { GalleryItem, HomeData } from "../../types";
 import SectionHeading from "./SectionHeading";
+import { useReducedMotion } from "../../lib/hydration";
 
 const home = homeData as HomeData;
 const gallery = (galleryData as { items: GalleryItem[] }).items;
@@ -22,10 +23,6 @@ const RESUME_AFTER_MS = 6000;
  */
 const COPIES = gallery.length > 1 ? 1 + Math.ceil(6 / gallery.length) : 1;
 const slides = Array.from({ length: COPIES }, (_, copy) => gallery.map((item) => ({ item, copy }))).flat();
-
-function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
-}
 
 function Arrow({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
   return (
@@ -49,7 +46,7 @@ export default function GallerySlideshow() {
   const trackRef = useRef<HTMLDivElement>(null);
   // The visitor's own play/pause choice. Moving content needs a way to stop it.
   const [playing, setPlaying] = useState(true);
-  const [reducedMotion] = useState(prefersReducedMotion);
+  const reducedMotion = useReducedMotion();
   // Reasons to hold still for now, without overriding the visitor's choice.
   const hold = useRef({ hover: false, focus: false, offscreen: true, until: 0 });
 

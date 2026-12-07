@@ -26,11 +26,13 @@ import {
 import type { Selection } from "../lib/commission";
 import { track } from "../lib/analytics";
 import { scrollIntoSpace, scrollSettleMs, scrollToId } from "../lib/scroll";
+import { useHydrated } from "../lib/hydration";
 
 const data = commissionData as CommissionData;
 const site = siteData as SiteData;
 
 const STORAGE_KEY = "ida.commission.selection";
+const DEFAULT_SELECTION = withDefaults(data, EMPTY_SELECTION);
 
 /**
  * A shared link always wins over a saved draft — it's what the sender meant to show.
@@ -38,7 +40,7 @@ const STORAGE_KEY = "ida.commission.selection";
  * and priced on arrival.
  */
 function initialSelection(): Selection {
-  if (typeof window === "undefined") return withDefaults(data, EMPTY_SELECTION);
+  if (typeof window === "undefined") return DEFAULT_SELECTION;
 
   const fromUrl = selectionFromParams(data, new URLSearchParams(window.location.search));
   if (Object.keys(fromUrl).length > 0) return withDefaults(data, sanitizeSelection(data, fromUrl));
@@ -49,11 +51,16 @@ function initialSelection(): Selection {
   } catch {
     // Private mode / blocked storage — start clean rather than fail.
   }
-  return withDefaults(data, EMPTY_SELECTION);
+  return DEFAULT_SELECTION;
 }
 
 export default function Commission() {
-  const [selection, setSelection] = useState<Selection>(initialSelection);
+  const [chosen, setSelection] = useState<Selection>(initialSelection);
+  // The prerendered page shows the default order with no reference. The render that
+  // adopts it must match, so a shared link, saved draft and reference appear a moment
+  // later (see lib/hydration.ts). Later mounts show them from the start.
+  const hydrated = useHydrated();
+  const selection = hydrated ? chosen : DEFAULT_SELECTION;
   // Read once on arrival: only a homepage "Order …" card starts the guided walk.
   // The menu link, a shared link or a bookmark opens the page at the top and
   // lets the visitor choose; their choices still walk them on from there.
@@ -61,7 +68,8 @@ export default function Commission() {
   const [fromHomeCard] = useState(() => Boolean((location.state as { fromHomeCard?: boolean } | null)?.fromHomeCard));
   const [comparing, setComparing] = useState(false);
   // Fixed for the life of the visit so the ref the owner sees matches the one on screen.
-  const [reference] = useState(() => orderReference());
+  const [generatedRef] = useState(() => orderReference());
+  const reference = hydrated ? generatedRef : "";
   // Bumped whenever the order button should draw the eye.
   const [orderCue, setOrderCue] = useState(0);
   const cueTimer = useRef<number | undefined>(undefined);
@@ -125,16 +133,18 @@ export default function Commission() {
   // Keep the URL in step with the selection so an order can be shared or bookmarked.
   // replaceState rather than router navigation: every tap would otherwise add history.
   useEffect(() => {
-    const params = selectionToParams(selection);
+    const params = selectionToParams(chosen);
     const query = params.toString();
     window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
 
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(selection));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(chosen));
     } catch {
       // Storage is a convenience here, never a requirement.
     }
-  }, [selection]);
+    // `chosen`, not `selection`: the stand-in defaults shown while hydrating must
+    // never overwrite a shared link in the URL or a saved draft.
+  }, [chosen]);
 
   const update = useCallback((patch: Partial<Selection>) => {
     setSelection((prev) => sanitizeSelection(data, { ...prev, ...patch }));
@@ -275,7 +285,7 @@ export default function Commission() {
               <button
                 type="button"
                 onClick={() => {
-                  setSelection(withDefaults(data, EMPTY_SELECTION));
+                  setSelection(DEFAULT_SELECTION);
                   setComparing(false);
                   scrollToId("order-form");
                   track("commission_cleared");
@@ -284,9 +294,11 @@ export default function Commission() {
               >
                 {data.startOverLabel}
               </button>
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
-                Order ref {reference}
-              </span>
+              {reference && (
+                <span className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
+                  Order ref {reference}
+                </span>
+              )}
             </div>
           </section>
 
