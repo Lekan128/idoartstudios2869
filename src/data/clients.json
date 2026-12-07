@@ -1,11 +1,16 @@
 {
   "title": "Companies we have worked with",
   "items": [
-    { "name": "Northwind (demo logo — replace me)", "logo": "/images/uploads/clients/demo-northwind.svg", "url": "" },
-    { "name": "Acme Labs (demo logo — replace me)", "logo": "/images/uploads/clients/demo-acme-labs.svg", "url": "" },
-    { "name": "Lumen (demo logo — replace me)", "logo": "/images/uploads/clients/demo-lumen.svg", "url": "" },
-    { "name": "Vertex Media (demo logo — replace me)", "logo": "/images/uploads/clients/demo-vertex.svg", "url": "" },
-    { "name": "Meridian (demo logo — replace me)", "logo": "/images/uploads/clients/demo-meridian.svg", "url": "" },
-    { "name": "Orbit (demo logo — replace me)", "logo": "/images/uploads/clients/demo-orbit.svg", "url": "" }
+    { "name": "Pillar Oil Limited", "logo": "/images/uploads/clients/pillar-oil.png", "url": "" },
+    { "name": "Fidelity Bank", "logo": "/images/uploads/clients/fidelity-bank.png", "url": "" },
+    { "name": "Payaza", "logo": "/images/uploads/clients/payaza.png", "url": "" },
+    { "name": "MTN", "logo": "/images/uploads/clients/mtn.png", "url": "" },
+    { "name": "Mastercard Foundation", "logo": "/images/uploads/clients/mastercard-foundation.png", "url": "" },
+    { "name": "Olam Agri", "logo": "/images/uploads/clients/olam-agri.png", "url": "" },
+    { "name": "Legend Extra Stout", "logo": "/images/uploads/clients/legend-extra-stout.png", "url": "" },
+    { "name": "FirstBank Annual Merit Awards (FAMA)", "logo": "/images/uploads/clients/firstbank-fama.png", "url": "" },
+    { "name": "Betking", "logo": "/images/uploads/clients/betking.png", "url": "" },
+    { "name": "Maltina", "logo": "/images/uploads/clients/maltina.png", "url": "" },
+    { "name": "Cincoro Tequila", "logo": "/images/uploads/clients/cincoro-tequila.png", "url": "" }
   ]
 }
