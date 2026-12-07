@@ -63,9 +63,10 @@ function Logo({ name, logo, url, scale }: ClientLogo) {
       // of above-the-fold images instead.
       fetchPriority="low"
       style={style}
-      // Grayscale is what makes logos of wildly different colours read as one
-      // consistent set. object-contain keeps the fallback box from distorting.
-      className={`object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 ${
+      // In each brand's own colours: recognisable at a glance, and logos like
+      // MTN's yellow circle wash out in grey. Equal-area sizing keeps the mix
+      // balanced. object-contain keeps the fallback box from distorting.
+      className={`object-contain ${
         size ? "" : "h-10 w-[120px] sm:h-12 sm:w-[150px]"
       }`}
     />
