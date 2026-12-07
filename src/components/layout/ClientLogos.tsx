@@ -1,11 +1,60 @@
+import { useCallback, useState } from "react";
+import type { CSSProperties } from "react";
 import clientsData from "../../data/clients.json";
-import type { ClientsData } from "../../types";
+import type { ClientLogo, ClientsData } from "../../types";
 
 const clients = clientsData as ClientsData;
 
-function Logo({ name, logo, url }: { name: string; logo: string; url: string }) {
+/*
+ * Every logo gets roughly the same visual area, whatever its shape. Sized to one
+ * height, a long wordmark dwarfs a square mark; fitted into one shared box, square
+ * marks get about half the space of wordmarks. For a logo of width ÷ height = r:
+ *
+ *   height = SQUARE_HEIGHT × r^−EXPONENT, width = height × r
+ *
+ * Pure equal area would be an exponent of 0.5. 0.4 leaves wordmarks a little wider,
+ * because their lettering needs the room to stay readable. A square logo is 60px
+ * tall and a 4:1 wordmark about 138 × 35, both capped so nothing towers or sprawls.
+ * Sizes are for sm and up; phones get 80% of them via --logo-k.
+ */
+const SQUARE_HEIGHT = 60;
+const EXPONENT = 0.4;
+const MAX_HEIGHT = 64;
+const MAX_WIDTH = 160;
+
+function logoSize(ratio: number, scale: number | undefined) {
+  // The CMS "Size Adjustment": an optical nudge for a logo that looks heavier or
+  // lighter than its area suggests. Kept within the range the CMS offers.
+  const nudge = Math.min(1.3, Math.max(0.7, scale || 1));
+  const height = SQUARE_HEIGHT * ratio ** -EXPONENT * nudge;
+  const width = height * ratio;
+  const fit = Math.min(1, MAX_HEIGHT / height, MAX_WIDTH / width);
+  return { width: width * fit, height: height * fit };
+}
+
+const px = (n: number) => `calc(${n.toFixed(1)}px * var(--logo-k))`;
+
+function Logo({ name, logo, url, scale }: ClientLogo) {
+  // The shape is only known once the image has loaded. Until then (and at build
+  // time) the logo sits in a fixed box, as it always did; the row's height is
+  // fixed, so the switch never moves anything below it.
+  const [ratio, setRatio] = useState<number | null>(null);
+  const measure = useCallback((img: HTMLImageElement | null) => {
+    // An SVG uploaded with only a viewBox can report no size: it keeps the box.
+    if (img?.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      setRatio(img.naturalWidth / img.naturalHeight);
+    }
+  }, []);
+
+  const size = ratio ? logoSize(ratio, scale) : null;
+  const style: CSSProperties | undefined = size ? { width: px(size.width), height: px(size.height) } : undefined;
+
   const img = (
     <img
+      ref={measure}
+      // A prerendered page may finish loading the image before the app takes over;
+      // the ref covers that case, onLoad the rest.
+      onLoad={(e) => measure(e.currentTarget)}
       src={logo}
       alt={name}
       title={name}
@@ -13,12 +62,12 @@ function Logo({ name, logo, url }: { name: string; logo: string; url: string }) 
       // ones pop in blank mid-animation. Low priority keeps them out of the way
       // of above-the-fold images instead.
       fetchPriority="low"
-      // Uniform height + grayscale is what makes logos of wildly different
-      // shapes and colours read as one consistent set. The box is a fixed size
-      // with object-contain rather than `w-auto`: an SVG uploaded with only a
-      // viewBox (no width/height) has no intrinsic size, and `w-auto` would
-      // collapse it to zero width.
-      className="h-10 w-[120px] object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 sm:h-12 sm:w-[150px]"
+      style={style}
+      // Grayscale is what makes logos of wildly different colours read as one
+      // consistent set. object-contain keeps the fallback box from distorting.
+      className={`object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 ${
+        size ? "" : "h-10 w-[120px] sm:h-12 sm:w-[150px]"
+      }`}
     />
   );
 
@@ -37,7 +86,7 @@ export default function ClientLogos() {
   if (items.length === 0) return null;
 
   return (
-    <section aria-label={clients.title} className="bg-white pb-1 pt-7">
+    <section aria-label={clients.title} className="bg-white pb-1 pt-7 [--logo-k:0.8] sm:[--logo-k:1]">
       <h2 className="text-center text-xs font-bold tracking-widest text-neutral-500 uppercase">
         {clients.title}
       </h2>
@@ -50,7 +99,8 @@ export default function ClientLogos() {
           {[0, 1].map((copy) => (
             <div
               key={copy}
-              className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
+              // Fixed at the tallest a logo can be, so sizing them never shifts the page.
+              className="flex h-[52px] shrink-0 items-center gap-10 pr-10 sm:h-16 sm:gap-14 sm:pr-14"
               aria-hidden={copy === 1}
             >
               {items.map((client, i) => (

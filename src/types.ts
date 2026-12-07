@@ -74,6 +74,8 @@ export interface ClientLogo {
   name: string;
   logo: string;
   url: string;
+  /** Optical size tweak, 1 = as calculated. Clamped to 0.7–1.3. */
+  scale?: number;
 }
 
 export interface ClientsData {
