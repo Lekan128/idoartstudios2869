@@ -24,6 +24,22 @@ reflected immediately in the running site.
 - `src/data/gallery.json` — gallery slideshow photos
 - `src/data/styles.json` — the three caricature style/package cards
 
+## Invoices
+
+`/invoice/` is a private page where the owner creates invoices and saves them as
+PDFs. It isn't linked from the site. Invoices, numbering and bank details are stored
+in Netlify Blobs by `netlify/functions/invoices.mts`.
+
+Only accounts with the `invoices` role can use it; logging in isn't enough. To allow
+someone: Netlify dashboard → Identity → choose the user → Edit → Roles → `invoices`.
+The role is checked on every request, so adding or removing it takes effect at once.
+
+Keep Identity registration set to **Invite only**. When it is open, anyone can create
+an account on the site.
+
+The page needs Netlify's login and storage, so `npm run dev` only shows its login
+screen. Test it on a deployed site.
+
 ## Blog
 
 `/blog` and `/blog/:slug` are scaffolded routes only. The actual blog (posts

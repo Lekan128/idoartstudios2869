@@ -1,0 +1,17 @@
+/* "Save PDF" prints the page with everything but the invoice hidden. A zero page margin
+   stops browsers printing the date and web address in it; the padding stands in for the
+   margin, and "clone" repeats it at the top and bottom of every sheet. */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  .invoice-paper {
+    padding: 14mm;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

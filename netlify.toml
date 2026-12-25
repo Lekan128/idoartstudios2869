@@ -10,6 +10,13 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# The owner's private invoice page: never indexed, and never shown inside another site.
+[[headers]]
+  for = "/invoice/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+
 # Old WordPress URLs → closest new page (301 = moved permanently, so Google moves
 # their ranking over). Mapped from the Wayback Machine's list of the old site's pages.
 # "/*" also matches the bare path, and Netlify ignores the trailing slash when matching.
