@@ -1,6 +1,6 @@
 {
   "plansTitle": "Choose your experience",
-  "plansHint": "Pick an experience, then tell us about your event. We'll confirm your date on WhatsApp.",
+  "plansHint": "Choose one. We confirm your date on WhatsApp.",
   "currency": "NGN",
   "plans": [
     {
@@ -56,11 +56,11 @@
       "capacity": "Approx. 24–26 guests / 2 hours",
       "includesIntro": "",
       "features": [
-        "Live digital caricature",
-        "Large display screen",
-        "Full-colour logo on artwork",
         "4×6 colour prints",
         "Table-stand frames",
+        "Full-colour logo on artwork",
+        "Live digital caricature",
+        "Large display screen",
         "Digital copies within 24 hours",
         "Digital brand usage rights"
       ],
@@ -94,11 +94,11 @@
       "capacity": "Approx. 24–26 guests / 2 hours",
       "includesIntro": "",
       "features": [
+        "Live custom mug printing",
+        "Full-colour logo on artwork",
+        "Interactive entertainment",
         "Live digital caricature",
         "Large display screen",
-        "Interactive entertainment",
-        "Full-colour logo on artwork",
-        "Live custom mug printing",
         "Digital copies within 24 hours",
         "Digital brand usage rights"
       ],
@@ -157,6 +157,7 @@
     "Wedding",
     "Birthday",
     "Corporate event",
+    "Brand activation",
     "Other"
   ],
   "sendLabel": "Send booking request on WhatsApp",
@@ -171,7 +172,7 @@
     },
     {
       "title": "You confirm",
-      "body": "We agree the details and secure your date."
+      "body": "A 70% deposit secures your date. The balance is due on or before the event."
     },
     {
       "title": "We draw your guests live",
@@ -179,5 +180,56 @@
     }
   ],
   "whyTitle": "Why event planners book us",
-  "whatsappIntro": "Hello I Do Art Studios! I'd like to book live caricature for an event."
+  "whatsappIntro": "Hello I Do Art Studios! I'd like to book live caricature for an event.",
+  "faqTitle": "Live caricature for events: your questions",
+  "faqs": [
+    {
+      "question": "How much does it cost to hire a live caricature artist in Nigeria?",
+      "answer": "Our live caricature packages start from ₦300,000 per hour, with a minimum of two hours, or ₦1,000,000 for a full event. The price depends on the package: hand-drawn, digital with prints, custom mugs or T-shirts. You pay for the package, not per guest."
+    },
+    {
+      "question": "How many guests can a caricature artist draw at an event?",
+      "answer": "Each caricature takes about 4 to 5 minutes, so plan on roughly 24 to 30 guests in two hours, depending on the package and event conditions. For a bigger crowd, tell us your guest count and we'll recommend the right arrangement."
+    },
+    {
+      "question": "Do guests get their caricatures at the event?",
+      "answer": "Yes. Guests take their drawing, print, mug or T-shirt home from the event, depending on your package. With the Deluxe and Platinum packages, digital copies follow within 24 hours."
+    },
+    {
+      "question": "What space and setup does a live caricature artist need?",
+      "answer": "Space for our setup, a reliable power source and four chairs. A busy, visible spot at your venue works best, so guests can watch and join in. We arrive about one hour early to set up."
+    },
+    {
+      "question": "What types of events do you cover?",
+      "answer": "We provide live caricature entertainment for weddings, engagements, birthdays and private parties, corporate events and conferences, brand activations and product launches, festivals, concerts, award ceremonies, and staff appreciation or team-building events."
+    },
+    {
+      "question": "Can you add our company logo or wedding theme to the caricatures?",
+      "answer": "Yes. We can work approved logos, event themes, brand colours and graphics into the artwork, which makes each caricature a branded souvenir for corporate events, brand activations and weddings."
+    },
+    {
+      "question": "Do you print caricatures on mugs and T-shirts?",
+      "answer": "Yes, live at your event. The Platinum Experience includes custom caricature mugs, and the Platinum Wearable Experience includes caricature T-shirts. The Deluxe Experience includes 4×6 colour prints in table-stand frames."
+    },
+    {
+      "question": "What is the difference between an hourly and a full-event booking?",
+      "answer": "An hourly booking covers the hours we agree, with a minimum of two. With a full-event booking, our team stays throughout your event."
+    },
+    {
+      "question": "How do I book a caricature artist for my event?",
+      "answer": "Choose a package, fill in the short form on this page and send it on WhatsApp. We reply with availability and a quotation or invoice. A 70% deposit confirms your date, and the remaining 30% is due on or before the event date."
+    },
+    {
+      "question": "Do you travel outside Lagos?",
+      "answer": "Yes. We are based in Lagos and draw at events across Nigeria and internationally. Transport and accommodation outside Lagos are quoted separately."
+    },
+    {
+      "question": "What style of caricature do you draw?",
+      "answer": "Spot-on caricatures: expressive, exaggerated and full of personality, while keeping each guest recognisable. It is our own signature style, not conventional portraits."
+    },
+    {
+      "question": "What is live caricature entertainment?",
+      "answer": "A caricature artist draws your guests in real time during your event. They watch their caricature come to life, share the laughter with everyone around them, and keep the personalised artwork."
+    }
+  ]
 }

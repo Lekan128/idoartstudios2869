@@ -16,7 +16,7 @@ h3 {
   font-family: var(--font-display);
 }
 
-/* Client-logo marquee (see components/layout/ClientLogos.tsx). The track holds two
+/* Client-logo marquee (see components/layout/ClientLogos.tsx). The track holds four
    identical copies of the logo row, so shifting it by exactly -50% lands back on
    a visually identical frame and the loop is seamless. */
 .marquee {
@@ -27,7 +27,7 @@ h3 {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 38s linear infinite;
+  animation: marquee-scroll 76s linear infinite;
 }
 
 .marquee:hover .marquee-track {
@@ -40,6 +40,167 @@ h3 {
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* Row of guest photos (see components/event/EventPhotoStrip.tsx). By default it
+   stands still and is swiped. Where there's a mouse and no request for less
+   motion, it drifts slowly instead, using the same two-copy loop as the logos. */
+.photo-strip {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: 1rem;
+  scrollbar-width: none;
+}
+
+.photo-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-strip-track {
+  display: flex;
+  width: max-content;
+  padding-left: 1rem;
+}
+
+.photo-strip-copy,
+.photo-strip-toggle {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .photo-strip {
+    overflow: hidden;
+  }
+
+  .photo-strip-track {
+    padding-left: 0;
+    animation: marquee-scroll 80s linear infinite;
+  }
+
+  .photo-strip:hover .photo-strip-track {
+    animation-play-state: paused;
+  }
+
+  .photo-strip-copy,
+  .photo-strip-toggle {
+    display: flex;
+  }
+}
+
+/* Guest photos as prints (see components/home/PhotoTable.tsx): a pile on phones,
+   spread over a table from md up. */
+.photo-table {
+  height: 23rem;
+}
+
+.print {
+  position: absolute;
+  left: calc(50% - 7.5rem);
+  top: 0.5rem;
+  width: 15rem;
+  padding: 0.5rem 0.5rem 1.25rem;
+  background: white;
+  border-radius: 0.25rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2), 0 8px 20px rgb(0 0 0 / 0.12);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 200ms ease-out;
+}
+
+.print-held {
+  cursor: grabbing;
+  scale: 1.06;
+  /* Follows the finger exactly; only the lift is eased. */
+  transition: scale 200ms ease-out;
+}
+
+.photo-table.waiting .print {
+  opacity: 0;
+}
+
+.photo-table.tossed .print {
+  animation: print-toss 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay) backwards;
+}
+
+@keyframes print-toss {
+  from {
+    opacity: 0;
+    translate: var(--from) -30vh;
+    rotate: 40deg;
+  }
+}
+
+/* The swipe hint: a finger drags the top print aside and lets it go, twice. */
+.photo-table .print-hint {
+  animation: print-hint 1.7s ease-in-out 2;
+}
+
+.swipe-finger {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 58%;
+  display: flex;
+  padding: 0.75rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+  opacity: 0;
+  pointer-events: none;
+  animation: swipe-finger 1.7s ease-in-out 2;
+}
+
+@keyframes print-hint {
+  0%,
+  20%,
+  85%,
+  100% {
+    translate: 0;
+  }
+  60% {
+    translate: -4.5rem;
+  }
+}
+
+@keyframes swipe-finger {
+  0% {
+    opacity: 0;
+    translate: 0.5rem;
+    scale: 1.2;
+  }
+  20% {
+    opacity: 1;
+    translate: 0.5rem;
+    scale: 1;
+  }
+  60% {
+    opacity: 1;
+    translate: -4rem;
+    scale: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    translate: -4rem;
+    scale: 1.2;
+  }
+}
+
+@media (min-width: 768px) {
+  .photo-table {
+    height: auto;
+    aspect-ratio: 9 / 5;
+    width: calc(100% - 3rem);
+  }
+
+  .print {
+    left: var(--left);
+    top: var(--top);
+    width: 19%;
   }
 }
 
@@ -174,6 +335,10 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .print {
+    transition: none;
+  }
+
   .lightbox-enter {
     animation: none;
   }

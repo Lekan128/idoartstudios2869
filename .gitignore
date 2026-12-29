@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Full-size originals of event photos (tens of MB). The site uses the web-sized
+# copies in public/images/uploads/events.
+public/images/images from events/
+public/images/images of event outputs/

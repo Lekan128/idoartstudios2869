@@ -57,6 +57,13 @@ collections:
               hint: "Where every Book an Event button goes. /spot-on-caricature/#plans opens the event page at the plans (edit them under 'Event Plans & Booking Form'). A full URL (e.g. a Google Form) opens in a new tab instead.",
             }
           - {
+              label: "Calling Number (with country code, e.g. +234...)",
+              name: "phoneNumber",
+              widget: "string",
+              required: false,
+              hint: "Shown in the footer and on the Contact page. WhatsApp uses the number below.",
+            }
+          - {
               label: "WhatsApp Number (with country code, e.g. +234...)",
               name: "whatsappNumber",
               widget: "string",
@@ -141,18 +148,6 @@ collections:
               hint: 'The outlined button next to Book an Event, linking to the online order page. e.g. "Order a caricature online".',
             }
           - {
-              label: "Gallery Section — Eyebrow",
-              name: "galleryEyebrow",
-              widget: "string",
-              required: false,
-            }
-          - {
-              label: "Gallery Section — Title",
-              name: "galleryTitle",
-              widget: "string",
-              required: false,
-            }
-          - {
               label: "Packages Section — Eyebrow",
               name: "packagesEyebrow",
               widget: "string",
@@ -164,6 +159,48 @@ collections:
               widget: "string",
               required: false,
             }
+          - { label: "Hero — Proof Line", name: "heroProof", widget: "string", required: false, hint: 'Shown under the button, e.g. "300+ events across Nigeria, the UK, France and Spain".' }
+          - { label: "Guest Photos — Eyebrow", name: "photosEyebrow", widget: "string" }
+          - { label: "Guest Photos — Title", name: "photosTitle", widget: "string", hint: "The photos are edited under Gallery." }
+          - { label: "Kinds of Event — Eyebrow", name: "eventTypesEyebrow", widget: "string" }
+          - { label: "Kinds of Event — Title", name: "eventTypesTitle", widget: "string" }
+          - label: "Drawing & Guest Pairs"
+            name: "pairs"
+            widget: "list"
+            summary: "{{fields.title}}"
+            hint: "The drawing, beside the guest holding that same drawing. Use an even number."
+            fields:
+              - { label: "Event", name: "title", widget: "string" }
+              - { label: "Caption", name: "caption", widget: "string" }
+              - { label: "Drawing", name: "drawing", widget: "image" }
+              - { label: "Drawing — Alt Text", name: "drawingAlt", widget: "string" }
+              - { label: "Guest Photo (portrait)", name: "photo", widget: "image" }
+              - { label: "Guest Photo — Alt Text", name: "photoAlt", widget: "string" }
+              - { label: "Drawing Sits At", name: "drawingSide", widget: "select", options: [{ label: "Bottom left", value: "left" }, { label: "Bottom right", value: "right" }], default: "left" }
+              - { label: "Arrow Tip — Across (%)", name: "pointX", widget: "number", value_type: "float", min: 0, max: 100, default: 50, hint: "Where the arrow points on the photo: 0 is the left edge, 100 the right." }
+              - { label: "Arrow Tip — Down (%)", name: "pointY", widget: "number", value_type: "float", min: 0, max: 100, default: 50, hint: "0 is the top edge, 100 the bottom." }
+          - label: "Kinds of Event"
+            name: "eventTypes"
+            widget: "list"
+            summary: "{{fields.title}}"
+            hint: "Three fit best."
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Text", name: "body", widget: "text" }
+              - { label: "Link Text", name: "linkLabel", widget: "string" }
+              - { label: "Fills In on the Form", name: "formType", widget: "string", hint: "Must match one of the booking form's kinds of event exactly." }
+          - { label: "Kinds of Event — Question", name: "eventTypesQuestion", widget: "string" }
+          - label: "Kinds of Event — More"
+            name: "eventTypesMore"
+            widget: "list"
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Fills In on the Form", name: "formType", widget: "string", hint: "Must match one of the booking form's kinds of event exactly." }
+          - { label: "Questions — Title", name: "faqTitle", widget: "string", hint: "Shows the first five questions from 'Event Plans & Booking Form'." }
+          - { label: "Prices Section — Eyebrow", name: "pricesEyebrow", widget: "string" }
+          - { label: "Prices Section — Title", name: "pricesTitle", widget: "string", hint: "The prices come from 'Event Plans & Booking Form'." }
 
   - name: "about"
     label: "About Page"
@@ -259,6 +296,7 @@ collections:
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Body", name: "body", widget: "text" }
+          - { label: "Guest Photos — Description", name: "photosLabel", widget: "string", hint: "Read out to blind visitors. The photos are edited under Gallery." }
 
   - name: "gallery"
     label: "Gallery"
@@ -267,16 +305,22 @@ collections:
         name: "gallery"
         file: "src/data/gallery.json"
         fields:
-          - label: "Photos"
-            name: "items"
+          - label: "Guest Photos"
+            name: "eventPhotos"
             widget: "list"
+            summary: "{{fields.alt}}"
+            hint: "Happy guests holding their caricatures, on the homepage (the first 9) and event page. Use at least 9 portrait photos."
             fields:
               - { label: "Photo", name: "image", widget: "image" }
-              - {
-                  label: "Alt Text (describe the photo)",
-                  name: "alt",
-                  widget: "string",
-                }
+              - { label: "Alt Text (describe the photo)", name: "alt", widget: "string" }
+          - label: "Commissioned Artwork"
+            name: "commissionItems"
+            widget: "list"
+            summary: "{{fields.alt}}"
+            hint: "Shown on the ordering page."
+            fields:
+              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "Alt Text (describe the photo)", name: "alt", widget: "string" }
 
   # Replaces the old "Homepage Style Cards" and "Style Gallery & Prices" collections.
   # Everything the ordering flow shows — the options, the styles, the 3x3 price
@@ -661,12 +705,21 @@ collections:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Body", name: "body", widget: "text" }
           - { label: "Why Book Us — Title", name: "whyTitle", widget: "string", hint: "Heading above the three points edited under 'Live Caricature Page'." }
+          - { label: "Questions — Title", name: "faqTitle", widget: "string" }
+          - label: "Questions"
+            name: "faqs"
+            widget: "list"
+            summary: "{{fields.question}}"
+            hint: "Google reads these. Ask each question the way a customer would search it, and answer it in the first sentence. The first answer mentions prices: update it when your prices change."
+            fields:
+              - { label: "Question", name: "question", widget: "string" }
+              - { label: "Answer", name: "answer", widget: "text" }
           - { label: "WhatsApp Message — Opening Line", name: "whatsappIntro", widget: "text", hint: "The details the customer entered are added underneath automatically." }
 
   - name: "clients"
     label: "Companies We've Worked With"
     files:
-      - label: "Footer Logo Carousel"
+      - label: "Client Logos"
         name: "clients"
         file: "src/data/clients.json"
         fields:
@@ -680,7 +733,7 @@ collections:
             name: "items"
             widget: "list"
             summary: "{{fields.name}}"
-            hint: "Logos scroll automatically in the footer. Each logo is sized to the same visual area whatever its shape, so wide and square logos look equally big. For the cleanest look, crop the image tight to the logo (no empty margin around it). Leave this list empty to hide the whole section."
+            hint: "Logos scroll in an endless row: near the top of the homepage, and in the footer of other pages. Each logo is sized to the same visual area whatever its shape, so wide and square logos look equally big. For the cleanest look, crop the image tight to the logo (no empty margin around it). Leave this list empty to hide the whole section."
             fields:
               - {
                   label: "Company Name",

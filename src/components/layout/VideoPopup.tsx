@@ -96,8 +96,8 @@ export default function VideoPopup() {
   const open = mode === "open";
   const openedByVisitor = useRef(false);
   const [soundOn, setSoundOn] = useState(false);
-  // True while a page's own reaction video section is on screen (the homepage has
-  // none today, the event page does): the popup would sit on top of it, so it
+  // True while something the popup must not cover is on screen: a page's own reaction
+  // video, the homepage's package cards or the footer's phone number. It
   // steps out of the way — still loaded, so it doesn't restart.
   const [makingWay, setMakingWay] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -122,13 +122,23 @@ export default function VideoPopup() {
     return () => window.clearTimeout(timer);
   }, [ready, isHome, pathname]);
 
-  // Step out of the way of a page's own reaction video section while it's on screen.
+  // Step out of the way of those sections while they're on screen.
   useEffect(() => {
     if (mode === "waiting") return;
-    const section = document.getElementById("reaction-video");
-    if (!section || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setMakingWay(entry.isIntersecting), { threshold: 0.2 });
-    observer.observe(section);
+    const sections = ["reaction-video", "prices", "contact"].map((id) => document.getElementById(id)).filter((el) => el !== null);
+    if (sections.length === 0 || typeof IntersectionObserver === "undefined") return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        setMakingWay(visible.size > 0);
+      },
+      { threshold: 0.2 },
+    );
+    sections.forEach((section) => observer.observe(section));
     return () => {
       observer.disconnect();
       setMakingWay(false);

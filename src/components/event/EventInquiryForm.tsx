@@ -1,4 +1,6 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import PeopleIcon from "./PeopleIcon";
 import type { FormEvent } from "react";
 import type { EventBookingData, SiteData } from "../../types";
 import {
@@ -26,6 +28,8 @@ interface Props {
   /** Chosen plan id (or NOT_SURE), shared with the plan cards above. */
   plan: string;
   onPlanChange: (plan: string) => void;
+  /** Kind of event to start with, from a link; the visitor can still change it. */
+  linkedType?: string;
 }
 
 type Errors = Partial<Record<EventField, string>>;
@@ -91,8 +95,9 @@ function ChipGroup({
  * request is stored with Netlify Forms and handed to WhatsApp, so a lead is
  * never lost to an unsent chat.
  */
-export default function EventInquiryForm({ data, site, plan, onPlanChange }: Props) {
-  const [fields, setFields] = useState<Omit<EventInquiry, "plan">>(EMPTY_INQUIRY);
+export default function EventInquiryForm({ data, site, plan, onPlanChange, linkedType = "" }: Props) {
+  const [typed, setFields] = useState<Omit<EventInquiry, "plan">>(EMPTY_INQUIRY);
+  const fields = { ...typed, eventType: typed.eventType || linkedType };
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
   // Random, so it's left out of the prerendered page (see lib/hydration.ts).
@@ -232,6 +237,41 @@ export default function EventInquiryForm({ data, site, plan, onPlanChange }: Pro
           onChange={choosePlan}
         />
 
+        {/* What the money buys, right where they decide: people arriving from the
+            homepage land here without having seen the full cards. */}
+        {chosen && chosen.features.length > 0 && (
+          <div className="rounded-xl px-4 py-3 ring-1 ring-pink-200">
+            <h3 className="text-sm font-bold text-neutral-900">What's included</h3>
+            {chosen.includesIntro && <p className="mt-1 text-sm font-semibold text-neutral-700">{chosen.includesIntro}</p>}
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-neutral-700">
+              {chosen.features.map((feature) => (
+                <li key={feature} className="flex gap-1.5">
+                  <span aria-hidden="true" className="font-bold text-pink-600">
+                    ✓
+                  </span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+              {chosen.capacity && (
+                <p className="flex items-center gap-1.5 font-semibold text-neutral-700">
+                  <PeopleIcon size={14} className="shrink-0 text-pink-600" />
+                  {chosen.capacity}
+                </p>
+              )}
+              <Link
+                to="/spot-on-caricature/#plans"
+                // Keeps a choice that came from the homepage link, which this one replaces.
+                onClick={() => onPlanChange(plan)}
+                className="py-1 font-bold text-pink-700 underline-offset-4 hover:underline"
+              >
+                Compare all packages
+              </Link>
+            </div>
+          </div>
+        )}
+
         {/* Full event or the shorter hourly booking, with the price for the choice
             worked out underneath — so the figure in WhatsApp is never a surprise. */}
         {chosen && (
@@ -368,7 +408,7 @@ export default function EventInquiryForm({ data, site, plan, onPlanChange }: Pro
             id="event-notes"
             name="notes"
             rows={2}
-            placeholder="Start time, how many hours, the theme…"
+            placeholder="Guest count, start time, how many hours, the theme…"
             value={fields.notes}
             onChange={(e) => set("notes", e.target.value)}
             className={`${inputClass} border-pink-200`}

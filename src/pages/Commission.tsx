@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import commissionData from "../data/commission.json";
+import galleryData from "../data/gallery.json";
 import siteData from "../data/site.json";
-import type { CommissionData, SiteData } from "../types";
+import type { CommissionData, GalleryData, SiteData } from "../types";
 import Step from "../components/commission/Step";
 import SubjectPicker from "../components/commission/SubjectPicker";
 import ExaggerationToggle from "../components/commission/ExaggerationToggle";
@@ -10,6 +11,7 @@ import StyleStep from "../components/commission/StyleStep";
 import StyleCompare from "../components/commission/StyleCompare";
 import QuantityStep from "../components/commission/QuantityStep";
 import ExtrasStep from "../components/commission/ExtrasStep";
+import GallerySlideshow from "../components/home/GallerySlideshow";
 import SummaryBar from "../components/commission/SummaryBar";
 import { Assurances, Faq, HowItWorks, PriceTable } from "../components/commission/TrustSections";
 import {
@@ -30,6 +32,7 @@ import { useHydrated } from "../lib/hydration";
 
 const data = commissionData as CommissionData;
 const site = siteData as SiteData;
+const gallery = galleryData as GalleryData;
 
 const STORAGE_KEY = "ida.commission.selection";
 const DEFAULT_SELECTION = withDefaults(data, EMPTY_SELECTION);
@@ -305,6 +308,9 @@ export default function Commission() {
         </div>
 
         <div className="mt-10 space-y-6 sm:mt-12 sm:space-y-8">
+          <div className="overflow-hidden rounded-2xl bg-white pt-8">
+            <GallerySlideshow items={gallery.commissionItems} eyebrow="RECENT WORK" title="Caricatures we have drawn" />
+          </div>
           <HowItWorks data={data} />
           <Assurances data={data} />
           <PriceTable data={data} />

@@ -1,28 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
-import homeData from "../../data/home.json";
-import galleryData from "../../data/gallery.json";
-import type { GalleryItem, HomeData } from "../../types";
+import type { GalleryItem } from "../../types";
 import SectionHeading from "./SectionHeading";
 import { useReducedMotion } from "../../lib/hydration";
-
-const home = homeData as HomeData;
-const gallery = (galleryData as { items: GalleryItem[] }).items;
 
 const GAP = 16; // gap-4 between cards
 /** How long the row rests on each stop before moving on. */
 const STOP_MS = 3000;
 /** After someone swipes, drags or uses an arrow, wait this long before autoplay resumes. */
 const RESUME_AFTER_MS = 6000;
-
-/**
- * The set is repeated so the row can scroll forever in one direction: when it
- * drifts into the second copy, it jumps back by exactly one set — identical
- * pixels, so nothing visibly moves. Enough copies to cover the widest row
- * (~1100px) plus one step, however few photos the CMS holds.
- */
-const COPIES = gallery.length > 1 ? 1 + Math.ceil(6 / gallery.length) : 1;
-const slides = Array.from({ length: COPIES }, (_, copy) => gallery.map((item) => ({ item, copy }))).flat();
 
 function Arrow({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
   return (
@@ -41,7 +27,23 @@ function Arrow({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
   );
 }
 
-export default function GallerySlideshow() {
+interface Props {
+  items: GalleryItem[];
+  eyebrow: string;
+  title: string;
+}
+
+export default function GallerySlideshow({ items: gallery, eyebrow, title }: Props) {
+  /*
+   * The set is repeated so the row can scroll forever in one direction: when it
+   * drifts into the second copy, it jumps back by exactly one set — identical
+   * pixels, so nothing visibly moves. Enough copies to cover the widest row
+   * (~1100px) plus one step, however few photos the CMS holds.
+   */
+  const count = gallery.length;
+  const copies = count > 1 ? 1 + Math.ceil(6 / count) : 1;
+  const slides = Array.from({ length: copies }, (_, copy) => gallery.map((item) => ({ item, copy }))).flat();
+
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   // The visitor's own play/pause choice. Moving content needs a way to stop it.
@@ -53,15 +55,15 @@ export default function GallerySlideshow() {
   /** Width of one full set of photos, or 0 when the row can't loop seamlessly. */
   const setWidth = useCallback((): number => {
     const track = trackRef.current;
-    if (!track || COPIES < 2) return 0;
+    if (!track || copies < 2) return 0;
     const first = track.children[0] as HTMLElement | undefined;
-    const twin = track.children[gallery.length] as HTMLElement | undefined;
+    const twin = track.children[count] as HTMLElement | undefined;
     if (!first || !twin) return 0;
     const width = twin.offsetLeft - first.offsetLeft;
     const step = first.offsetWidth + GAP;
     // The copies after the first must cover the visible row plus one step.
-    return width * (COPIES - 1) >= track.clientWidth + step ? width : 0;
-  }, []);
+    return width * (copies - 1) >= track.clientWidth + step ? width : 0;
+  }, [copies, count]);
 
   /** Moves the scroll position without animating — used only between identical copies. */
   const jump = (track: HTMLElement, by: number) => {
@@ -139,16 +141,16 @@ export default function GallerySlideshow() {
 
   // Scroll, stop, scroll, stop… for as long as the page is open.
   useEffect(() => {
-    if (!playing || reducedMotion || gallery.length < 2) return;
+    if (!playing || reducedMotion || count < 2) return;
     const id = window.setInterval(() => {
       const h = hold.current;
       if (h.hover || h.focus || h.offscreen || document.hidden || Date.now() < h.until) return;
       step(1);
     }, STOP_MS);
     return () => window.clearInterval(id);
-  }, [playing, reducedMotion, step]);
+  }, [playing, reducedMotion, step, count]);
 
-  if (gallery.length === 0) return null;
+  if (count === 0) return null;
 
   // Hover pause is for mouse users only: a tap on a phone would otherwise leave a
   // sticky "hover" that freezes the row until they tap somewhere else.
@@ -161,7 +163,7 @@ export default function GallerySlideshow() {
 
   return (
     <section ref={sectionRef} id="gallery" className="scroll-mt-20 bg-white pb-16 pt-4 sm:pb-20 sm:pt-6">
-      <SectionHeading eyebrow={home.galleryEyebrow} title={home.galleryTitle} />
+      <SectionHeading eyebrow={eyebrow} title={title} />
 
       <div
         className="relative mx-auto mt-10 max-w-6xl sm:px-6"
@@ -192,7 +194,7 @@ export default function GallerySlideshow() {
               key={i}
               // Only the first copy is announced; the rest exist to make the loop seamless.
               aria-hidden={copy > 0 || undefined}
-              className="aspect-square w-[70%] max-w-64 flex-shrink-0 snap-start overflow-hidden rounded-2xl bg-pink-50 sm:w-60 sm:max-w-none"
+              className="aspect-square w-[70%] max-w-64 flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-pink-100 bg-pink-50 sm:w-60 sm:max-w-none"
             >
               <img src={item.image} alt={copy > 0 ? "" : item.alt} className="h-full w-full object-cover" loading="lazy" />
             </div>
@@ -208,7 +210,7 @@ export default function GallerySlideshow() {
         />
       </div>
 
-      {!reducedMotion && gallery.length > 1 && (
+      {!reducedMotion && count > 1 && (
         <div className="mt-4 text-center">
           <button
             type="button"

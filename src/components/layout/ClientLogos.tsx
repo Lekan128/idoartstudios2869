@@ -92,17 +92,17 @@ export default function ClientLogos() {
         {clients.title}
       </h2>
 
-      {/* The track is duplicated so the -50% translate loops seamlessly; the copy
-          is hidden from assistive tech and the marquee stops for reduced-motion
+      {/* Four copies, so the -50% translate loops seamlessly and the row still
+          runs edge to edge on the widest screens; the extra copies are hidden from assistive tech and the marquee stops for reduced-motion
           users, who get a normal horizontal scroll instead. */}
       <div className="marquee mt-4">
         <div className="marquee-track">
-          {[0, 1].map((copy) => (
+          {[0, 1, 2, 3].map((copy) => (
             <div
               key={copy}
               // Fixed at the tallest a logo can be, so sizing them never shifts the page.
               className="flex h-[52px] shrink-0 items-center gap-10 pr-10 sm:h-16 sm:gap-14 sm:pr-14"
-              aria-hidden={copy === 1}
+              aria-hidden={copy > 0}
             >
               {items.map((client, i) => (
                 <Logo key={`${copy}-${i}`} {...client} />

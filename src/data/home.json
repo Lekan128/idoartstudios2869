@@ -1,14 +1,91 @@
 {
-  "heroImage": "/images/uploads/pxl_20260924_172228363.jpg-1-.jpeg",
-  "galleryTitle": "Slide Show Gallery of Caricatures",
-  "eyebrow": "LIVE CARICATURE ENTERTAINMENT",
-  "packagesTitle": "Commission a caricature",
+  "heroImage": "/images/uploads/hero/mr-caricature-drawing-live.webp",
+  "eyebrow": "MR. CARICATURE · I DO ART STUDIOS",
+  "packagesTitle": "Get a caricature from your photo",
   "heroCaption": "Meet Mr. Caricature!",
   "heroBackgroundImage": "/images/uploads/hero/hero-background.jpg",
-  "subheadline": "Caricature in minutes.",
-  "headlinePlain": "Mr.",
-  "galleryEyebrow": "OUR GALLERY",
-  "packagesEyebrow": "WHAT WE DRAW",
-  "headlineAccent": "caricature",
-  "orderOnlineLabel": "Order a caricature online"
+  "subheadline": "Your guests, drawn in minutes. Remembered for years.",
+  "headlinePlain": "Live Caricature",
+  "packagesEyebrow": "NOT PLANNING AN EVENT?",
+  "headlineAccent": "Entertainment",
+  "orderOnlineLabel": "Order online",
+  "heroProof": "300+ events. 4 countries.",
+  "eventTypesEyebrow": "FROM SCREEN TO KEEPSAKE",
+  "eventTypesTitle": "Entertainment first. Keepsake forever.",
+  "eventTypes": [
+    {
+      "title": "Wedding caricatures",
+      "body": "A portrait for every guest, with your names on it.",
+      "linkLabel": "Book for a wedding",
+      "formType": "Wedding"
+    },
+    {
+      "title": "Corporate event entertainment",
+      "body": "The icebreaker they keep. Your logo on every one.",
+      "linkLabel": "Book for a corporate event",
+      "formType": "Corporate event"
+    },
+    {
+      "title": "Brand activations",
+      "body": "Draw a crowd. Send your brand home on a mug or T-shirt.",
+      "linkLabel": "Book for an activation",
+      "formType": "Brand activation"
+    }
+  ],
+  "pricesEyebrow": "PACKAGES & PRICES",
+  "pricesTitle": "Live caricature packages",
+  "photosEyebrow": "DRAWN LIVE AT REAL EVENTS",
+  "photosTitle": "Look who got drawn",
+  "pairs": [
+    {
+      "title": "Stanbic IBTC corporate event",
+      "caption": "Drawn live. Printed. Handed over.",
+      "drawing": "/images/uploads/events/caricature-stanbic-ibtc-corporate-event.webp",
+      "drawingAlt": "Live caricature of a guest holding a bank card, with the Stanbic IBTC logo",
+      "photo": "/images/uploads/events/corporate-event-guest-caricature.webp",
+      "photoAlt": "The same guest smiling and holding her printed caricature at the event",
+      "drawingSide": "left",
+      "pointX": 7,
+      "pointY": 40
+    },
+    {
+      "title": "Legend Extra Stout activation",
+      "caption": "Drawn live. Printed on a T-shirt.",
+      "drawing": "/images/uploads/events/caricature-legend-brand-activation.webp",
+      "drawingAlt": "Live caricature of a guest drinking a bottle of Legend, with the Legend Extra Stout logo",
+      "photo": "/images/uploads/events/brand-activation-guest-caricature-tshirt.webp",
+      "photoAlt": "The same guest holding up a T-shirt printed with his caricature at the event",
+      "drawingSide": "right",
+      "pointX": 52,
+      "pointY": 84
+    }
+  ],
+  "eventTypesMore": [
+    {
+      "label": "Birthdays",
+      "formType": "Birthday"
+    },
+    {
+      "label": "Conferences",
+      "formType": "Corporate event"
+    },
+    {
+      "label": "Product launches",
+      "formType": "Brand activation"
+    },
+    {
+      "label": "Festivals",
+      "formType": "Other"
+    },
+    {
+      "label": "Award nights",
+      "formType": "Other"
+    },
+    {
+      "label": "Something else",
+      "formType": "Other"
+    }
+  ],
+  "faqTitle": "Live caricature questions",
+  "eventTypesQuestion": "What's the occasion?"
 }

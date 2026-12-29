@@ -1,26 +1,41 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import pageData from "../data/spot-on-caricature.json";
 import bookingData from "../data/event-booking.json";
 import siteData from "../data/site.json";
+import galleryData from "../data/gallery.json";
 import ReactionVideo from "../components/home/ReactionVideo";
 import PlanCard from "../components/event/PlanCard";
 import EventInquiryForm from "../components/event/EventInquiryForm";
+import EventFaq from "../components/event/EventFaq";
+import EventPhotoStrip from "../components/event/EventPhotoStrip";
 import PlanDetails from "../components/event/PlanDetails";
-import type { EventBookingData, ServicePageData, SiteData } from "../types";
+import type { EventBookingData, GalleryData, ServicePageData, SiteData } from "../types";
 import { track } from "../lib/analytics";
+import { useHydrated } from "../lib/hydration";
 import { scrollToId } from "../lib/scroll";
 
 const page = pageData as ServicePageData;
 const booking = bookingData as EventBookingData;
 const site = siteData as SiteData;
+const gallery = galleryData as GalleryData;
 
 /**
- * The event page is also the booking page: a short heading, the experiences
- * straight away, then one form. Choosing an experience carries it into the form
+ * The event page is also the booking page: a short heading, one row of happy
+ * guests, the experiences and prices, then one form. Choosing an experience carries it into the form
  * and brings the form into view; the reassurance follows for anyone still deciding.
  */
 export default function SpotOnCaricature() {
-  const [plan, setPlan] = useState("");
+  // What the visitor picked here, or null while they haven't.
+  const [picked, setPlan] = useState<string | null>(null);
+  // A homepage package card links here with ?plan=… so the form opens with it chosen.
+  // Only once hydrated: the first render must match the prerendered page.
+  const [params] = useSearchParams();
+  const hydrated = useHydrated();
+  const linkedPlan = hydrated ? booking.plans.find((p) => p.id === params.get("plan"))?.id : undefined;
+  // Likewise ?type=… from the homepage's kinds of event.
+  const linkedType = hydrated ? booking.eventTypes.find((t) => t === params.get("type")) : undefined;
+  const plan = picked ?? linkedPlan ?? "";
   // The plan whose details are open, and which photo to show first.
   const [viewing, setViewing] = useState<{ planId: string; start: number } | null>(null);
   const viewingPlan = viewing ? booking.plans.find((p) => p.id === viewing.planId) : undefined;
@@ -43,6 +58,10 @@ export default function SpotOnCaricature() {
           <h1 className="mt-2 text-3xl font-extrabold text-neutral-900 sm:text-4xl lg:text-5xl">{page.heading}</h1>
           <p className="mt-2 max-w-2xl text-sm font-semibold text-pink-600 sm:text-base">{page.intro}</p>
         </header>
+      </div>
+
+      <div className="mt-6 sm:mt-8">
+        <EventPhotoStrip photos={gallery.eventPhotos} label={page.photosLabel} />
       </div>
 
       <section id="plans" aria-labelledby="plans-title" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-10 sm:px-6 sm:pt-12">
@@ -74,7 +93,7 @@ export default function SpotOnCaricature() {
       <section id="book" className="mt-12 scroll-mt-20 bg-pink-50/60 py-10 sm:mt-16 sm:py-14">
         <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
           <div id="event-booking" className="scroll-mt-20">
-            <EventInquiryForm data={booking} site={site} plan={plan} onPlanChange={setPlan} />
+            <EventInquiryForm data={booking} site={site} plan={plan} onPlanChange={setPlan} linkedType={linkedType} />
           </div>
 
           {booking.nextSteps?.length > 0 && (
@@ -92,6 +111,8 @@ export default function SpotOnCaricature() {
           )}
         </div>
       </section>
+
+      <EventFaq data={booking} />
 
       {page.sections?.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-16">

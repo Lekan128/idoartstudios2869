@@ -10,6 +10,8 @@ export interface SiteData {
   nav: NavLink[];
   bookEventUrl: string;
   bookEventLabel: string;
+  /** For calls. WhatsApp has its own number. */
+  phoneNumber: string;
   whatsappNumber: string;
   contactEmail: string;
   instagramUrl: string;
@@ -27,15 +29,50 @@ export interface HomeData {
   heroBackgroundImage?: string;
   /** Text of the hero's second button, which goes to the online order page. */
   orderOnlineLabel?: string;
-  galleryEyebrow: string;
-  galleryTitle: string;
   packagesEyebrow: string;
   packagesTitle: string;
+  /** One line of proof under the hero buttons, e.g. how many events we've covered. */
+  heroProof?: string;
+  /** Heading of the guest photos on the table. */
+  photosEyebrow: string;
+  photosTitle: string;
+  eventTypesEyebrow: string;
+  eventTypesTitle: string;
+  /** A drawing and the guest holding that same drawing. */
+  pairs: DrawingPair[];
+  eventTypesQuestion: string;
+  /** formType is the booking form's "kind of event" that the link fills in. */
+  eventTypes: { title: string; body: string; linkLabel: string; formType: string }[];
+  eventTypesMore?: { label: string; formType: string }[];
+  faqTitle: string;
+  pricesEyebrow: string;
+  pricesTitle: string;
+}
+
+export interface DrawingPair {
+  title: string;
+  caption: string;
+  drawing: string;
+  drawingAlt: string;
+  photo: string;
+  photoAlt: string;
+  /** Which bottom corner of the photo the drawing overlaps. */
+  drawingSide: "left" | "right";
+  /** Where the arrow lands on the photo, as a % from its left and top. */
+  pointX: number;
+  pointY: number;
 }
 
 export interface GalleryItem {
   image: string;
   alt: string;
+}
+
+export interface GalleryData {
+  /** Guests with their caricatures: prints on the homepage, a row on the event page. */
+  eventPhotos: GalleryItem[];
+  /** Commissioned artwork, shown on the ordering page. */
+  commissionItems: GalleryItem[];
 }
 
 export interface AboutData {
@@ -61,6 +98,7 @@ export interface ServicePageData {
   heading: string;
   intro: string;
   sections: ServicePageSection[];
+  photosLabel: string;
 }
 
 export interface ReactionVideoData {
@@ -261,6 +299,8 @@ export interface EventPlan {
 }
 
 export interface EventBookingData {
+  faqTitle: string;
+  faqs: { question: string; answer: string }[];
   plansTitle: string;
   plansHint: string;
   currency: string;

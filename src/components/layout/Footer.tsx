@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import siteData from "../../data/site.json";
 import type { SiteData } from "../../types";
 import ClientLogos from "./ClientLogos";
@@ -12,9 +13,12 @@ export default function Footer() {
   // once the page is live, so a new year never waits for the next deploy.
   const year = useHydrated() ? new Date().getFullYear() : __BUILD_YEAR__;
 
+  // The homepage shows the logos near the top, so they aren't repeated here.
+  const isHome = useLocation().pathname === "/";
+
   return (
     <footer id="contact" className="border-t border-pink-100 bg-white">
-      <ClientLogos />
+      {!isHome && <ClientLogos />}
 
       {/* One compact row from md up — tagline and copyright, then the direct lines —
           kept to the left so the bottom-right corner stays free for the floating
@@ -30,11 +34,11 @@ export default function Footer() {
           </div>
 
           <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 md:justify-start">
-            {site.whatsappNumber && (
+            {site.phoneNumber && (
               <li>
                 <a href={telLink(site)} className="inline-flex items-center gap-1.5 hover:text-pink-600">
                   <PhoneIcon size={15} className="text-pink-600" />
-                  {formatPhone(site.whatsappNumber)}
+                  {formatPhone(site.phoneNumber)}
                 </a>
               </li>
             )}
