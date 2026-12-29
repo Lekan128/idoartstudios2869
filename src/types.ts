@@ -29,8 +29,6 @@ export interface HomeData {
   heroBackgroundImage?: string;
   /** Text of the hero's second button, which goes to the online order page. */
   orderOnlineLabel?: string;
-  galleryEyebrow: string;
-  galleryTitle: string;
   packagesEyebrow: string;
   packagesTitle: string;
   /** One line of proof under the hero buttons, e.g. how many events we've covered. */
@@ -40,18 +38,22 @@ export interface HomeData {
   photosTitle: string;
   eventTypesEyebrow: string;
   eventTypesTitle: string;
-  eventTypes: HomeEventType[];
+  /** A drawing and the guest holding that same drawing. */
+  pairs: DrawingPair[];
+  eventTypes: { title: string; body: string }[];
+  eventTypesMore?: string;
+  faqTitle: string;
   pricesEyebrow: string;
   pricesTitle: string;
 }
 
-export interface HomeEventType {
+export interface DrawingPair {
   title: string;
-  body: string;
-  image: string;
-  alt: string;
-  /** Show the whole picture on white (artwork) instead of filling the frame (photos). */
-  wholeImage?: boolean;
+  caption: string;
+  drawing: string;
+  drawingAlt: string;
+  photo: string;
+  photoAlt: string;
 }
 
 export interface GalleryItem {
@@ -62,8 +64,6 @@ export interface GalleryItem {
 export interface GalleryData {
   /** Guests with their caricatures: prints on the homepage, a row on the event page. */
   eventPhotos: GalleryItem[];
-  /** The homepage gallery: artwork and keepsakes from events. */
-  items: GalleryItem[];
   /** Commissioned artwork, shown on the ordering page. */
   commissionItems: GalleryItem[];
 }

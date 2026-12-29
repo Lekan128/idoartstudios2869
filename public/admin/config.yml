@@ -148,18 +148,6 @@ collections:
               hint: 'The outlined button next to Book an Event, linking to the online order page. e.g. "Order a caricature online".',
             }
           - {
-              label: "Gallery Section — Eyebrow",
-              name: "galleryEyebrow",
-              widget: "string",
-              required: false,
-            }
-          - {
-              label: "Gallery Section — Title",
-              name: "galleryTitle",
-              widget: "string",
-              required: false,
-            }
-          - {
               label: "Packages Section — Eyebrow",
               name: "packagesEyebrow",
               widget: "string",
@@ -176,6 +164,18 @@ collections:
           - { label: "Guest Photos — Title", name: "photosTitle", widget: "string", hint: "The photos are edited under Gallery." }
           - { label: "Kinds of Event — Eyebrow", name: "eventTypesEyebrow", widget: "string" }
           - { label: "Kinds of Event — Title", name: "eventTypesTitle", widget: "string" }
+          - label: "Drawing & Guest Pairs"
+            name: "pairs"
+            widget: "list"
+            summary: "{{fields.title}}"
+            hint: "The drawing, beside the guest holding that same drawing. Use an even number."
+            fields:
+              - { label: "Event", name: "title", widget: "string" }
+              - { label: "Caption", name: "caption", widget: "string" }
+              - { label: "Drawing", name: "drawing", widget: "image" }
+              - { label: "Drawing — Alt Text", name: "drawingAlt", widget: "string" }
+              - { label: "Guest Photo (portrait)", name: "photo", widget: "image" }
+              - { label: "Guest Photo — Alt Text", name: "photoAlt", widget: "string" }
           - label: "Kinds of Event"
             name: "eventTypes"
             widget: "list"
@@ -184,9 +184,8 @@ collections:
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Text", name: "body", widget: "text" }
-              - { label: "Picture", name: "image", widget: "image" }
-              - { label: "Alt Text (describe the picture)", name: "alt", widget: "string" }
-              - { label: "Show the whole picture?", name: "wholeImage", widget: "boolean", default: false, required: false, hint: "Turn on for drawings, off for photos." }
+          - { label: "Kinds of Event — Also Line", name: "eventTypesMore", widget: "string", required: false }
+          - { label: "Questions — Title", name: "faqTitle", widget: "string", hint: "Shows the first five questions from 'Event Plans & Booking Form'." }
           - { label: "Prices Section — Eyebrow", name: "pricesEyebrow", widget: "string" }
           - { label: "Prices Section — Title", name: "pricesTitle", widget: "string", hint: "The prices come from 'Event Plans & Booking Form'." }
 
@@ -298,14 +297,6 @@ collections:
             widget: "list"
             summary: "{{fields.alt}}"
             hint: "Happy guests holding their caricatures, on the homepage (the first 9) and event page. Use at least 9 portrait photos."
-            fields:
-              - { label: "Photo", name: "image", widget: "image" }
-              - { label: "Alt Text (describe the photo)", name: "alt", widget: "string" }
-          - label: "Homepage Gallery"
-            name: "items"
-            widget: "list"
-            summary: "{{fields.alt}}"
-            hint: "Artwork and keepsakes from events."
             fields:
               - { label: "Photo", name: "image", widget: "image" }
               - { label: "Alt Text (describe the photo)", name: "alt", widget: "string" }

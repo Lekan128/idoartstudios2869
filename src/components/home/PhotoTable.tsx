@@ -161,7 +161,7 @@ export default function PhotoTable({ photos, eyebrow, title }: Props) {
   };
 
   return (
-    <section className="overflow-hidden bg-white pt-14 sm:pt-16">
+    <section id="gallery" className="scroll-mt-20 overflow-hidden bg-white pt-14 sm:pt-16">
       <SectionHeading eyebrow={eyebrow} title={title} />
       <p className="mt-2 hidden px-4 text-center text-sm text-neutral-600 md:block">Go on, move them.</p>
 

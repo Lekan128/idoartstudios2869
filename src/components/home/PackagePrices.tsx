@@ -77,7 +77,7 @@ export default function PackagePrices() {
           </li>
         ))}
       </ul>
-      <div className="mt-8 flex flex-col items-center gap-4 px-4 text-center">
+      <div className="mt-8 px-4 text-center">
         <BookEventLink
           placement="home_prices"
           className="inline-flex items-center gap-2 rounded-full bg-pink-600 px-7 py-3 text-base font-semibold text-white shadow-md transition-colors hover:bg-pink-700"
@@ -85,12 +85,6 @@ export default function PackagePrices() {
           {site.bookEventLabel}
           <span aria-hidden="true">→</span>
         </BookEventLink>
-        <Link
-          to="/spot-on-caricature/#faq"
-          className="text-sm font-semibold text-neutral-700 underline decoration-pink-300 underline-offset-4 hover:text-pink-700"
-        >
-          Questions about space, timing or prints?
-        </Link>
       </div>
     </section>
   );
