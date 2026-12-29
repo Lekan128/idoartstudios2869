@@ -40,8 +40,10 @@ export interface HomeData {
   eventTypesTitle: string;
   /** A drawing and the guest holding that same drawing. */
   pairs: DrawingPair[];
-  eventTypes: { title: string; body: string }[];
-  eventTypesMore?: string;
+  eventTypesQuestion: string;
+  /** formType is the booking form's "kind of event" that the link fills in. */
+  eventTypes: { title: string; body: string; linkLabel: string; formType: string }[];
+  eventTypesMore?: { label: string; formType: string }[];
   faqTitle: string;
   pricesEyebrow: string;
   pricesTitle: string;

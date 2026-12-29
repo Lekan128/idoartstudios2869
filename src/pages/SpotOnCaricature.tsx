@@ -31,7 +31,10 @@ export default function SpotOnCaricature() {
   // A homepage package card links here with ?plan=… so the form opens with it chosen.
   // Only once hydrated: the first render must match the prerendered page.
   const [params] = useSearchParams();
-  const linkedPlan = useHydrated() ? booking.plans.find((p) => p.id === params.get("plan"))?.id : undefined;
+  const hydrated = useHydrated();
+  const linkedPlan = hydrated ? booking.plans.find((p) => p.id === params.get("plan"))?.id : undefined;
+  // Likewise ?type=… from the homepage's kinds of event.
+  const linkedType = hydrated ? booking.eventTypes.find((t) => t === params.get("type")) : undefined;
   const plan = picked ?? linkedPlan ?? "";
   // The plan whose details are open, and which photo to show first.
   const [viewing, setViewing] = useState<{ planId: string; start: number } | null>(null);
@@ -90,7 +93,7 @@ export default function SpotOnCaricature() {
       <section id="book" className="mt-12 scroll-mt-20 bg-pink-50/60 py-10 sm:mt-16 sm:py-14">
         <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
           <div id="event-booking" className="scroll-mt-20">
-            <EventInquiryForm data={booking} site={site} plan={plan} onPlanChange={setPlan} />
+            <EventInquiryForm data={booking} site={site} plan={plan} onPlanChange={setPlan} linkedType={linkedType} />
           </div>
 
           {booking.nextSteps?.length > 0 && (

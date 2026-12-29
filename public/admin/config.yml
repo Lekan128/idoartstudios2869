@@ -187,7 +187,17 @@ collections:
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Text", name: "body", widget: "text" }
-          - { label: "Kinds of Event — Also Line", name: "eventTypesMore", widget: "string", required: false }
+              - { label: "Link Text", name: "linkLabel", widget: "string" }
+              - { label: "Fills In on the Form", name: "formType", widget: "string", hint: "Must match one of the booking form's kinds of event exactly." }
+          - { label: "Kinds of Event — Question", name: "eventTypesQuestion", widget: "string" }
+          - label: "Kinds of Event — More"
+            name: "eventTypesMore"
+            widget: "list"
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Fills In on the Form", name: "formType", widget: "string", hint: "Must match one of the booking form's kinds of event exactly." }
           - { label: "Questions — Title", name: "faqTitle", widget: "string", hint: "Shows the first five questions from 'Event Plans & Booking Form'." }
           - { label: "Prices Section — Eyebrow", name: "pricesEyebrow", widget: "string" }
           - { label: "Prices Section — Title", name: "pricesTitle", widget: "string", hint: "The prices come from 'Event Plans & Booking Form'." }

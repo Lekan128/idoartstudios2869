@@ -28,6 +28,8 @@ interface Props {
   /** Chosen plan id (or NOT_SURE), shared with the plan cards above. */
   plan: string;
   onPlanChange: (plan: string) => void;
+  /** Kind of event to start with, from a link; the visitor can still change it. */
+  linkedType?: string;
 }
 
 type Errors = Partial<Record<EventField, string>>;
@@ -93,8 +95,9 @@ function ChipGroup({
  * request is stored with Netlify Forms and handed to WhatsApp, so a lead is
  * never lost to an unsent chat.
  */
-export default function EventInquiryForm({ data, site, plan, onPlanChange }: Props) {
-  const [fields, setFields] = useState<Omit<EventInquiry, "plan">>(EMPTY_INQUIRY);
+export default function EventInquiryForm({ data, site, plan, onPlanChange, linkedType = "" }: Props) {
+  const [typed, setFields] = useState<Omit<EventInquiry, "plan">>(EMPTY_INQUIRY);
+  const fields = { ...typed, eventType: typed.eventType || linkedType };
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
   // Random, so it's left out of the prerendered page (see lib/hydration.ts).

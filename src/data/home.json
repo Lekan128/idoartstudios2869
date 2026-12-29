@@ -14,16 +14,22 @@
   "eventTypesTitle": "Entertainment first. Keepsake forever.",
   "eventTypes": [
     {
-      "title": "Wedding and party caricatures",
-      "body": "A portrait for every guest, with your names on it."
+      "title": "Wedding caricatures",
+      "body": "A portrait for every guest, with your names on it.",
+      "linkLabel": "Book for a wedding",
+      "formType": "Wedding"
     },
     {
       "title": "Corporate event entertainment",
-      "body": "The icebreaker they keep. Your logo on every one."
+      "body": "The icebreaker they keep. Your logo on every one.",
+      "linkLabel": "Book for a corporate event",
+      "formType": "Corporate event"
     },
     {
       "title": "Brand activations",
-      "body": "Draw a crowd. Send your brand home on a mug or T-shirt."
+      "body": "Draw a crowd. Send your brand home on a mug or T-shirt.",
+      "linkLabel": "Book for an activation",
+      "formType": "Brand activation"
     }
   ],
   "pricesEyebrow": "PACKAGES & PRICES",
@@ -54,6 +60,28 @@
       "pointY": 84
     }
   ],
-  "eventTypesMore": "Also birthdays, conferences, product launches, festivals and award nights.",
-  "faqTitle": "Live caricature questions"
+  "eventTypesMore": [
+    {
+      "label": "Birthdays",
+      "formType": "Birthday"
+    },
+    {
+      "label": "Conferences",
+      "formType": "Corporate event"
+    },
+    {
+      "label": "Product launches",
+      "formType": "Brand activation"
+    },
+    {
+      "label": "Festivals",
+      "formType": "Other"
+    },
+    {
+      "label": "Award nights",
+      "formType": "Other"
+    }
+  ],
+  "faqTitle": "Live caricature questions",
+  "eventTypesQuestion": "What's the occasion?"
 }

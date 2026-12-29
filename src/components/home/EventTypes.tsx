@@ -1,8 +1,12 @@
+import { Link } from "react-router-dom";
 import homeData from "../../data/home.json";
 import type { DrawingPair, HomeData } from "../../types";
 import SectionHeading from "./SectionHeading";
 
 const home = homeData as HomeData;
+
+/** Opens the booking form with the kind of event already chosen. */
+const bookingLink = (formType: string) => `/spot-on-caricature/?type=${encodeURIComponent(formType)}#event-booking`;
 
 // The picture's layout, in % of its width: a 3:4 photo, and a 3:4 drawing that
 // overlaps one bottom corner and hangs a little below it.
@@ -81,16 +85,42 @@ export default function EventTypes() {
       )}
 
       {home.eventTypes?.length > 0 && (
-        <div className="mx-auto mt-14 grid max-w-6xl gap-6 px-4 text-center sm:px-6 md:grid-cols-3 md:gap-8">
-          {home.eventTypes.map((type) => (
-            <div key={type.title}>
-              <h3 className="text-xl font-bold text-neutral-900">{type.title}</h3>
-              <p className="mt-1 text-balance text-neutral-700">{type.body}</p>
-            </div>
-          ))}
+        <div className="mx-auto mt-14 max-w-6xl px-4 sm:mt-16 sm:px-6">
+          <h3 className="text-center text-2xl font-extrabold text-neutral-900 sm:text-3xl">{home.eventTypesQuestion}</h3>
+          <div className="mt-6 grid gap-3 md:grid-cols-3 md:gap-5">
+            {home.eventTypes.map((type) => (
+              <Link
+                key={type.title}
+                to={bookingLink(type.formType)}
+                className="group flex flex-col rounded-2xl bg-pink-50 p-5 transition-colors hover:bg-pink-100 sm:p-6"
+              >
+                <h4 className="font-display text-xl font-bold text-neutral-900">{type.title}</h4>
+                <p className="mt-1 text-neutral-700">{type.body}</p>
+                <span className="mt-auto pt-4 text-sm font-bold text-pink-700">
+                  {type.linkLabel}{" "}
+                  <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+          {home.eventTypesMore && home.eventTypesMore.length > 0 && (
+            <ul className="mt-5 flex flex-wrap justify-center gap-2">
+              {home.eventTypesMore.map((type) => (
+                <li key={type.label}>
+                  <Link
+                    to={bookingLink(type.formType)}
+                    className="inline-flex min-h-11 items-center rounded-full border border-pink-200 px-4 text-sm font-semibold text-neutral-800 transition-colors hover:border-pink-400 hover:text-pink-700"
+                  >
+                    {type.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
-      {home.eventTypesMore && <p className="mx-auto mt-8 max-w-2xl text-balance px-4 text-center text-sm text-neutral-600">{home.eventTypesMore}</p>}
     </section>
   );
 }
