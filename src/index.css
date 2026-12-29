@@ -43,6 +43,51 @@ h3 {
   }
 }
 
+/* Row of guest photos (see components/event/EventPhotoStrip.tsx). By default it
+   stands still and is swiped. Where there's a mouse and no request for less
+   motion, it drifts slowly instead, using the same two-copy loop as the logos. */
+.photo-strip {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: 1rem;
+  scrollbar-width: none;
+}
+
+.photo-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-strip-track {
+  display: flex;
+  width: max-content;
+  padding-left: 1rem;
+}
+
+.photo-strip-copy,
+.photo-strip-toggle {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .photo-strip {
+    overflow: hidden;
+  }
+
+  .photo-strip-track {
+    padding-left: 0;
+    animation: marquee-scroll 80s linear infinite;
+  }
+
+  .photo-strip:hover .photo-strip-track {
+    animation-play-state: paused;
+  }
+
+  .photo-strip-copy,
+  .photo-strip-toggle {
+    display: flex;
+  }
+}
+
 /* Homepage option cards (see components/home/StyleOptions.tsx): each drawing zooms
    in and back out once, in turn, when the cards first scroll into view. No fill
    mode, so once it ends the image is static and the hover zoom works as normal. */

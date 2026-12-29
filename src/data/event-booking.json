@@ -179,5 +179,44 @@
     }
   ],
   "whyTitle": "Why event planners book us",
-  "whatsappIntro": "Hello I Do Art Studios! I'd like to book live caricature for an event."
+  "whatsappIntro": "Hello I Do Art Studios! I'd like to book live caricature for an event.",
+  "faqTitle": "Questions planners ask us",
+  "faqs": [
+    {
+      "question": "How long does each caricature take?",
+      "answer": "Usually about 4 to 6 minutes per guest. In two hours that is roughly 20 to 30 guests, depending on the experience you choose."
+    },
+    {
+      "question": "How many guests can you draw?",
+      "answer": "Plan on roughly 20 to 30 guests for every two hours. If you want more guests drawn, book the full event and tell us your guest count so we can advise you."
+    },
+    {
+      "question": "How much space do you need?",
+      "answer": "It depends on the experience. Classic is drawn by hand in pen and ink, so it needs the least. Deluxe and Platinum add a large display screen and printing, and Platinum Wearable adds a T-shirt station. Tell us your venue and we'll confirm the exact space and power we need before the day."
+    },
+    {
+      "question": "How much does it cost to hire a live caricature artist?",
+      "answer": "Every package on this page shows its full-event price and its shorter rate, so you can compare them before you message us."
+    },
+    {
+      "question": "Can you put our logo or our names on the artwork?",
+      "answer": "Yes. Deluxe and Platinum packages include your full-colour logo on the artwork. For weddings and parties we can add the couple's or celebrant's names."
+    },
+    {
+      "question": "What do guests take home?",
+      "answer": "Classic guests get a hand-coloured drawing in a protective sleeve. Deluxe guests get a 4×6 colour print in a table-stand frame, Platinum guests get a custom mug, and Platinum Wearable guests get a T-shirt."
+    },
+    {
+      "question": "Do we get digital copies?",
+      "answer": "Yes, with Deluxe and Platinum. Digital copies are sent within 24 hours, and digital brand usage rights are included."
+    },
+    {
+      "question": "Do you travel outside Lagos?",
+      "answer": "Yes. We are based in Lagos and work across Nigeria and internationally. Put your location in the booking form and we'll confirm the details."
+    },
+    {
+      "question": "How do I book?",
+      "answer": "Choose an experience, fill in the short form and send it on WhatsApp. We reply with availability for your date. Nothing is booked or paid until you confirm."
+    }
+  ]
 }

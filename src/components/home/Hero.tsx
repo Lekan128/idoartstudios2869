@@ -1,12 +1,19 @@
 import { Link } from "react-router-dom";
 import homeData from "../../data/home.json";
 import siteData from "../../data/site.json";
-import type { HomeData, SiteData } from "../../types";
+import bookingData from "../../data/event-booking.json";
+import type { EventBookingData, HomeData, SiteData } from "../../types";
 import BookEventLink from "../layout/BookEventLink";
+import { formatRate } from "../../lib/event";
 import { track } from "../../lib/analytics";
 
 const home = homeData as HomeData;
 const site = siteData as SiteData;
+const booking = bookingData as EventBookingData;
+
+/** The lowest per-hour price, so the hero's "from" always matches the packages. */
+const hourlyPrices = booking.plans.filter((p) => p.hourly.unit === "hour" && p.hourly.price > 0).map((p) => p.hourly.price);
+const fromPrice = hourlyPrices.length ? formatRate(booking, Math.min(...hourlyPrices)) : null;
 
 export default function Hero() {
   const bg = home.heroBackgroundImage;
@@ -28,15 +35,15 @@ export default function Hero() {
         <div>
           <p className={`text-sm font-bold tracking-wide ${bg ? "text-pink-400" : "text-pink-600"}`}>{home.eyebrow}</p>
           <h1
-            className={`mt-3 text-5xl font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl ${bg ? "text-white" : "text-neutral-900"}`}
+            className={`mt-3 text-[2.6rem] font-extrabold leading-[1.05] sm:text-6xl ${bg ? "text-white" : "text-neutral-900"}`}
           >
             {home.headlinePlain} <span className={bg ? "text-pink-500" : "text-pink-600"}>{home.headlineAccent}</span>
           </h1>
           <p className={`mt-5 max-w-md text-lg font-medium sm:text-xl ${bg ? "text-neutral-200" : "text-neutral-700"}`}>{home.subheadline}</p>
 
-          {/* Two doors, one primary: events bring in the most, so they get the filled
-              button; ordering a drawing online is the outlined second choice. */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          {/* One job: book an event, with the price in plain sight. Ordering a drawing
+              online is a quiet second door for everyone else. */}
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
             <BookEventLink
               placement="hero"
               className="inline-flex items-center gap-2 rounded-full bg-pink-600 px-7 py-3 text-base font-semibold text-white shadow-md transition-colors hover:bg-pink-700"
@@ -44,27 +51,23 @@ export default function Hero() {
               {site.bookEventLabel}
               <span aria-hidden="true">→</span>
             </BookEventLink>
+            {fromPrice && (
+              <p className={`text-base font-semibold ${bg ? "text-white" : "text-neutral-900"}`}>From {fromPrice} per hour</p>
+            )}
+          </div>
+          {home.heroProof && (
+            <p className={`mt-4 text-sm font-semibold ${bg ? "text-neutral-200" : "text-neutral-700"}`}>{home.heroProof}</p>
+          )}
+          <p className={`mt-6 text-sm ${bg ? "text-neutral-300" : "text-neutral-600"}`}>
+            Just want one of yourself or a gift?{" "}
             <Link
               to="/styles/"
               onClick={() => track("home_order_online_clicked")}
-              className={`inline-flex items-center rounded-full px-6 py-3 text-base font-semibold ring-2 ring-inset transition-colors ${
-                bg ? "text-white ring-white/70 hover:bg-white/10" : "text-pink-700 ring-pink-300 hover:bg-pink-100"
-              }`}
+              className={`font-semibold underline decoration-pink-300 underline-offset-4 ${bg ? "text-white hover:text-pink-300" : "text-pink-700"}`}
             >
               {home.orderOnlineLabel || "Order a caricature online"}
             </Link>
-          </div>
-
-          <div>
-            <Link
-              to="/spot-on-caricature/"
-              className={`mt-4 inline-block text-sm font-semibold underline decoration-pink-300 underline-offset-4 ${
-                bg ? "text-neutral-200 hover:text-pink-300" : "text-neutral-600 hover:text-pink-600"
-              }`}
-            >
-              Learn about our spot-on caricature service →
-            </Link>
-          </div>
+          </p>
         </div>
 
         <div className="relative mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-md">

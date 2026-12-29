@@ -1,36 +1,104 @@
 {
+  "eventPhotos": [
+    {
+      "image": "/images/uploads/events/guest-sequin-dress-caricature.jpg",
+      "alt": "Smiling guest in a sequin dress holding her caricature card at a corporate event"
+    },
+    {
+      "image": "/images/uploads/events/guest-caricature-tshirt.jpg",
+      "alt": "Smiling guest holding a T-shirt printed with his caricature"
+    },
+    {
+      "image": "/images/uploads/events/guest-black-dress-caricature.jpg",
+      "alt": "Smiling guest in a black dress holding her live caricature"
+    },
+    {
+      "image": "/images/uploads/events/guest-caricature-mug.jpg",
+      "alt": "Guest blowing a kiss and holding a mug printed with her caricature"
+    },
+    {
+      "image": "/images/uploads/events/guest-agbada-caricature.jpg",
+      "alt": "Guest in a blue agbada holding his caricature card at an evening event"
+    },
+    {
+      "image": "/images/uploads/events/guest-gele-caricature.jpg",
+      "alt": "Smiling guest in a silver gele holding her caricature card"
+    },
+    {
+      "image": "/images/uploads/events/guest-glasses-caricature-tshirt.jpg",
+      "alt": "Guest holding up a T-shirt printed with his caricature"
+    },
+    {
+      "image": "/images/uploads/events/guest-ankara-shirt-caricature.jpg",
+      "alt": "Guest in an Ankara shirt and sunglasses holding his caricature card"
+    },
+    {
+      "image": "/images/uploads/events/guest-sunglasses-caricature.jpg",
+      "alt": "Guest in sunglasses holding his caricature card"
+    }
+  ],
   "items": [
     {
+      "image": "/images/uploads/events/caricature-stanbic-ibtc-corporate-event.jpg",
+      "alt": "Live event caricature with the Stanbic IBTC logo on the artwork"
+    },
+    {
+      "image": "/images/uploads/event-plans/platinum.jpg",
+      "alt": "Laughing guest in a pink dress holding a mug printed with her caricature"
+    },
+    {
+      "image": "/images/uploads/events/caricature-legend-brand-activation.jpg",
+      "alt": "Live event caricature with the Legend Extra Stout logo on the artwork"
+    },
+    {
+      "image": "/images/uploads/event-plans/deluxe.jpg",
+      "alt": "Guest at a beach event holding up her colour caricature card"
+    },
+    {
+      "image": "/images/uploads/events/caricature-wedding-monogram.jpg",
+      "alt": "Wedding guest caricature with the couple's names on the artwork"
+    },
+    {
+      "image": "/images/uploads/event-plans/classic-2.jpg",
+      "alt": "Guest in a suit holding his hand-drawn caricature"
+    },
+    {
+      "image": "/images/uploads/event-plans/deluxe-2.jpg",
+      "alt": "Smiling guest at an evening dinner holding his caricature card"
+    },
+    {
+      "image": "/images/uploads/event-plans/platinum-wearable-2.jpg",
+      "alt": "Guest holding a T-shirt printed with his caricature"
+    }
+  ],
+  "commissionItems": [
+    {
       "image": "/images/uploads/img_3234-scaled.png",
-      "alt": "Group caricature drawing of three people, by i do art studios, mr caricature, nigerian number 1 caicature artist "
+      "alt": "Full-body caricature of a man in a blue suit by Mr. Caricature, I Do Art Studios"
     },
     {
       "image": "/images/uploads/img_3252-scaled.png",
-      "alt": "Bold two-person caricature drawing,by i do art studios, mr caricature, nigerian number 1 caicature artist "
+      "alt": "Full-body caricature of a woman in a business suit by Mr. Caricature, I Do Art Studios"
     },
     {
       "image": "/images/uploads/img_3274-scaled.png",
-      "alt": "Individual full-body caricature drawing, by i do art studios, mr caricature, nigerian number 1 caicature artist "
-    },
-    {
-      "image": "/images/uploads/img_1010.png",
-      "alt": "Guest holding a printed caricature at a live event, by i do art studios, mr caricature, nigerian number 1 caicature artist "
+      "alt": "Birthday caricature of a woman sitting on a plane with cake and balloons by Mr. Caricature, I Do Art Studios"
     },
     {
       "image": "/images/uploads/949ec56945ddb907ace11f5765ba8410.jpg",
-      "alt": "davido's caricature by i do art studios, mr caricature, nigerian number 1 caicature artist "
+      "alt": "Caricature of Davido by Mr. Caricature, I Do Art Studios"
     },
     {
       "image": "/images/uploads/a855df4b36508e28915c7f589ecf5360.jpg",
-      "alt": "commissioned caricature of adekunle gold and simi by i do art studios, mmr caricature, nigerian caricature artist"
+      "alt": "Commissioned caricature of Adekunle Gold and Simi by Mr. Caricature, I Do Art Studios"
     },
     {
       "image": "/images/uploads/img_1120-scaled.png",
-      "alt": "group caricature of bayern munich footballclub when they won champions league  by i do art studios, mr caricature, nigerian number 1 caicature artist "
+      "alt": "Group caricature of the Bayern Munich team celebrating their Champions League win by Mr. Caricature, I Do Art Studios"
     },
     {
       "image": "/images/uploads/photo_1594765972379.png",
-      "alt": "dangote's caricature .a one man caricature, dangote sitting in an office, the whole office and caricature was drawn and created  ,by i do art studios, mr caricature, nigerian number 1 caicature artist "
+      "alt": "Caricature of Aliko Dangote sitting in his office by Mr. Caricature, I Do Art Studios"
     }
   ]
 }

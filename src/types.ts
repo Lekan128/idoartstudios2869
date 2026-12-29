@@ -31,11 +31,38 @@ export interface HomeData {
   galleryTitle: string;
   packagesEyebrow: string;
   packagesTitle: string;
+  /** One line of proof under the hero buttons, e.g. how many events we've covered. */
+  heroProof?: string;
+  /** Screen-reader name of the moving row of guest photos. */
+  photosLabel: string;
+  eventTypesEyebrow: string;
+  eventTypesTitle: string;
+  eventTypes: HomeEventType[];
+  pricesEyebrow: string;
+  pricesTitle: string;
+}
+
+export interface HomeEventType {
+  title: string;
+  body: string;
+  image: string;
+  alt: string;
+  /** Show the whole picture on white (artwork) instead of filling the frame (photos). */
+  wholeImage?: boolean;
 }
 
 export interface GalleryItem {
   image: string;
   alt: string;
+}
+
+export interface GalleryData {
+  /** The moving row of guests, on the homepage and the event page. */
+  eventPhotos: GalleryItem[];
+  /** The homepage gallery: artwork and keepsakes from events. */
+  items: GalleryItem[];
+  /** Commissioned artwork, shown on the ordering page. */
+  commissionItems: GalleryItem[];
 }
 
 export interface AboutData {
@@ -61,6 +88,7 @@ export interface ServicePageData {
   heading: string;
   intro: string;
   sections: ServicePageSection[];
+  photosLabel: string;
 }
 
 export interface ReactionVideoData {
@@ -261,6 +289,8 @@ export interface EventPlan {
 }
 
 export interface EventBookingData {
+  faqTitle: string;
+  faqs: { question: string; answer: string }[];
   plansTitle: string;
   plansHint: string;
   currency: string;

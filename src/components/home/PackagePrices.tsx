@@ -1,0 +1,58 @@
+import { Link } from "react-router-dom";
+import homeData from "../../data/home.json";
+import bookingData from "../../data/event-booking.json";
+import siteData from "../../data/site.json";
+import type { EventBookingData, HomeData, SiteData } from "../../types";
+import { cardRates, formatRate } from "../../lib/event";
+import BookEventLink from "../layout/BookEventLink";
+import SectionHeading from "./SectionHeading";
+
+const home = homeData as HomeData;
+const booking = bookingData as EventBookingData;
+const site = siteData as SiteData;
+
+/**
+ * Every event package with its prices, on the homepage: price is what buyers look
+ * for first. Read from the same data as the event page, so the two always agree.
+ */
+export default function PackagePrices() {
+  return (
+    <section id="prices" className="scroll-mt-20 bg-pink-50/60 py-16 sm:py-20">
+      <SectionHeading eyebrow={home.pricesEyebrow} title={home.pricesTitle} />
+      <ul className="mx-auto mt-10 grid max-w-6xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+        {booking.plans.map((plan) => (
+          <li key={plan.id} className="flex flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-pink-100">
+            <h3 className="text-lg font-bold leading-tight text-neutral-900">{plan.name}</h3>
+            <p className="mb-4 mt-1 text-sm text-neutral-600">{plan.tagline}</p>
+            <dl className="mt-auto divide-y divide-pink-100 border-t border-pink-100 text-sm">
+              {cardRates(plan).map((rate) => (
+                <div key={rate.label} className="flex items-baseline justify-between gap-3 py-2">
+                  <dt className="text-neutral-600">
+                    {rate.label}
+                    {rate.note && <span className="block text-xs text-neutral-500">{rate.note}</span>}
+                  </dt>
+                  <dd className="whitespace-nowrap font-extrabold text-neutral-900">{formatRate(booking, rate.price)}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8 flex flex-col items-center gap-4 px-4 text-center">
+        <BookEventLink
+          placement="home_prices"
+          className="inline-flex items-center gap-2 rounded-full bg-pink-600 px-7 py-3 text-base font-semibold text-white shadow-md transition-colors hover:bg-pink-700"
+        >
+          {site.bookEventLabel}
+          <span aria-hidden="true">→</span>
+        </BookEventLink>
+        <Link
+          to="/spot-on-caricature/#faq"
+          className="text-sm font-semibold text-neutral-700 underline decoration-pink-300 underline-offset-4 hover:text-pink-700"
+        >
+          Questions about space, timing or prints?
+        </Link>
+      </div>
+    </section>
+  );
+}

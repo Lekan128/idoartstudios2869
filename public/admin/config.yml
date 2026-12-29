@@ -164,6 +164,23 @@ collections:
               widget: "string",
               required: false,
             }
+          - { label: "Hero — Proof Line", name: "heroProof", widget: "string", required: false, hint: 'Shown under the button, e.g. "300+ events across Nigeria, the UK, France and Spain".' }
+          - { label: "Guest Photos — Description", name: "photosLabel", widget: "string", hint: "Read out to blind visitors. The photos are edited under Gallery." }
+          - { label: "Kinds of Event — Eyebrow", name: "eventTypesEyebrow", widget: "string" }
+          - { label: "Kinds of Event — Title", name: "eventTypesTitle", widget: "string" }
+          - label: "Kinds of Event"
+            name: "eventTypes"
+            widget: "list"
+            summary: "{{fields.title}}"
+            hint: "Three fit best."
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Text", name: "body", widget: "text" }
+              - { label: "Picture", name: "image", widget: "image" }
+              - { label: "Alt Text (describe the picture)", name: "alt", widget: "string" }
+              - { label: "Show the whole picture?", name: "wholeImage", widget: "boolean", default: false, required: false, hint: "Turn on for drawings, off for photos." }
+          - { label: "Prices Section — Eyebrow", name: "pricesEyebrow", widget: "string" }
+          - { label: "Prices Section — Title", name: "pricesTitle", widget: "string", hint: "The prices come from 'Event Plans & Booking Form'." }
 
   - name: "about"
     label: "About Page"
@@ -259,6 +276,7 @@ collections:
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Body", name: "body", widget: "text" }
+          - { label: "Guest Photos — Description", name: "photosLabel", widget: "string", hint: "Read out to blind visitors. The photos are edited under Gallery." }
 
   - name: "gallery"
     label: "Gallery"
@@ -267,16 +285,30 @@ collections:
         name: "gallery"
         file: "src/data/gallery.json"
         fields:
-          - label: "Photos"
-            name: "items"
+          - label: "Moving Guest Photos"
+            name: "eventPhotos"
             widget: "list"
+            summary: "{{fields.alt}}"
+            hint: "Happy guests holding their caricatures, on the homepage and event page. Use at least 9 portrait photos."
             fields:
               - { label: "Photo", name: "image", widget: "image" }
-              - {
-                  label: "Alt Text (describe the photo)",
-                  name: "alt",
-                  widget: "string",
-                }
+              - { label: "Alt Text (describe the photo)", name: "alt", widget: "string" }
+          - label: "Homepage Gallery"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.alt}}"
+            hint: "Artwork and keepsakes from events."
+            fields:
+              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "Alt Text (describe the photo)", name: "alt", widget: "string" }
+          - label: "Commissioned Artwork"
+            name: "commissionItems"
+            widget: "list"
+            summary: "{{fields.alt}}"
+            hint: "Shown on the ordering page."
+            fields:
+              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "Alt Text (describe the photo)", name: "alt", widget: "string" }
 
   # Replaces the old "Homepage Style Cards" and "Style Gallery & Prices" collections.
   # Everything the ordering flow shows — the options, the styles, the 3x3 price
@@ -661,6 +693,14 @@ collections:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Body", name: "body", widget: "text" }
           - { label: "Why Book Us — Title", name: "whyTitle", widget: "string", hint: "Heading above the three points edited under 'Live Caricature Page'." }
+          - { label: "Questions — Title", name: "faqTitle", widget: "string" }
+          - label: "Questions"
+            name: "faqs"
+            widget: "list"
+            summary: "{{fields.question}}"
+            fields:
+              - { label: "Question", name: "question", widget: "string" }
+              - { label: "Answer", name: "answer", widget: "text" }
           - { label: "WhatsApp Message — Opening Line", name: "whatsappIntro", widget: "text", hint: "The details the customer entered are added underneath automatically." }
 
   - name: "clients"

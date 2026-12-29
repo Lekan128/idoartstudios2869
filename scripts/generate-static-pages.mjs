@@ -38,9 +38,31 @@ function readJson(rel) {
 
 const about = readJson("src/data/about.json");
 const spotOn = readJson("src/data/spot-on-caricature.json");
+const booking = readJson("src/data/event-booking.json");
 const commission = readJson("src/data/commission.json");
 const contact = readJson("src/data/contact.json");
 const posts = readJson("src/data/posts.json");
+
+function faqJsonLd(faqs) {
+  if (!faqs?.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+}
+
+function jsonLdScripts(blocks) {
+  return blocks
+    .filter(Boolean)
+    // "<" escaped so CMS text can never close the script tag early.
+    .map((b) => `<script type="application/ld+json">${JSON.stringify(b).replace(/</g, "\\u003c")}</script>`)
+    .join("\n    ");
+}
 
 /**
  * Structured data for the prices page. This is emitted into the *static* head rather
@@ -69,22 +91,31 @@ function commissionJsonLd() {
     },
   };
 
-  const faq = {
+  return jsonLdScripts([product, faqJsonLd(commission.faqs)]);
+}
+
+/** The event page: the service, who it's for, and what each package costs. */
+function eventJsonLd() {
+  const service = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: (commission.faqs ?? []).map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
-    })),
+    "@type": "Service",
+    name: spotOn.heading,
+    serviceType: "Live caricature entertainment",
+    description: spotOn.seoDescription,
+    url: `${SITE_URL}/spot-on-caricature/`,
+    provider: { "@type": "EntertainmentBusiness", name: "I Do Art Studios", url: `${SITE_URL}/` },
+    areaServed: { "@type": "Country", name: "Nigeria" },
+    offers: booking.plans
+      .filter((p) => p.fullEvent.price > 0)
+      .map((p) => ({
+        "@type": "Offer",
+        name: `${p.name} (full event)`,
+        description: p.description,
+        price: p.fullEvent.price,
+        priceCurrency: booking.currency,
+      })),
   };
-
-  const blocks = [product];
-  if (faq.mainEntity.length) blocks.push(faq);
-
-  return blocks
-    .map((b) => `<script type="application/ld+json">${JSON.stringify(b)}</script>`)
-    .join("\n    ");
+  return jsonLdScripts([service, faqJsonLd(booking.faqs)]);
 }
 
 // Every route here matches an old WordPress URL exactly — these are the pages
@@ -92,7 +123,7 @@ function commissionJsonLd() {
 // own real meta with zero redirect required at cutover.
 const ROUTES = [
   { slug: "about-i-do-art-studios", title: about.seoTitle, description: about.seoDescription },
-  { slug: "spot-on-caricature", title: spotOn.seoTitle, description: spotOn.seoDescription },
+  { slug: "spot-on-caricature", title: spotOn.seoTitle, description: spotOn.seoDescription, jsonLd: eventJsonLd() },
   // Not a legacy URL — a new page, but it carries the prices, so it gets its own
   // crawlable head and a sitemap entry like the rest.
   { slug: "styles", title: commission.seoTitle, description: commission.seoDescription, jsonLd: commissionJsonLd() },
@@ -149,7 +180,7 @@ function replaceHead(html, meta) {
 for (const route of ROUTES) {
   const url = `${SITE_URL}/${route.slug}/`;
   let html = withBody(replaceHead(template, { title: route.title, description: route.description, url }), `/${route.slug}/`);
-  if (route.jsonLd) html = html.replace("</head>", `  ${route.jsonLd}\n  </head>`);
+  if (route.jsonLd) html = html.replace("</head>", () => `  ${route.jsonLd}\n  </head>`);
   const dir = path.join(DIST, route.slug);
   mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, "index.html"), html);
