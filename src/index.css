@@ -134,6 +134,62 @@ h3 {
   }
 }
 
+/* The swipe hint: a finger drags the top print aside and lets it go, twice. */
+.photo-table .print-hint {
+  animation: print-hint 1.7s ease-in-out 2;
+}
+
+.swipe-finger {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 58%;
+  display: flex;
+  padding: 0.75rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+  opacity: 0;
+  pointer-events: none;
+  animation: swipe-finger 1.7s ease-in-out 2;
+}
+
+@keyframes print-hint {
+  0%,
+  20%,
+  85%,
+  100% {
+    translate: 0;
+  }
+  60% {
+    translate: -4.5rem;
+  }
+}
+
+@keyframes swipe-finger {
+  0% {
+    opacity: 0;
+    translate: 0.5rem;
+    scale: 1.2;
+  }
+  20% {
+    opacity: 1;
+    translate: 0.5rem;
+    scale: 1;
+  }
+  60% {
+    opacity: 1;
+    translate: -4rem;
+    scale: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    translate: -4rem;
+    scale: 1.2;
+  }
+}
+
 @media (min-width: 768px) {
   .photo-table {
     height: auto;

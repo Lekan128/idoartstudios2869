@@ -21,6 +21,11 @@ const SPOTS = [
 const FLICK_PX = 50;
 /** Matches the .print transition in index.css. */
 const FLY_MS = 280;
+/** Lets the prints finish landing before the swipe hint plays. */
+const HINT_DELAY_MS = 1600;
+
+/** Phones show the prints as a pile; wider screens spread them on the table. */
+const isPile = () => !window.matchMedia("(min-width: 768px)").matches;
 
 interface Props {
   photos: GalleryItem[];
@@ -31,7 +36,8 @@ interface Props {
 /**
  * Guest photos as real prints. From md up they're tossed onto a table once, as it
  * scrolls into view, and can be picked up and moved. On phones they're a pile: flick
- * or tap the top one to see the next. Nothing moves unless the visitor moves it.
+ * or tap the top one to see the next, which a finger shows once, unless they have
+ * already done it. Otherwise nothing moves unless the visitor moves it.
  */
 export default function PhotoTable({ photos, eyebrow, title }: Props) {
   const prints = photos.slice(0, SPOTS.length);
@@ -46,6 +52,9 @@ export default function PhotoTable({ photos, eyebrow, title }: Props) {
   const [held, setHeld] = useState<number | null>(null);
   const grab = useRef({ x: 0, y: 0, fromX: 0, fromY: 0 });
   const flying = useRef(false);
+  const [hinting, setHinting] = useState(false);
+  /** The pile has been touched, or the hint has played: never show it again. */
+  const hintDone = useRef(false);
 
   useEffect(() => {
     const table = tableRef.current;
@@ -68,14 +77,44 @@ export default function PhotoTable({ photos, eyebrow, title }: Props) {
     return () => observer.disconnect();
   }, [reducedMotion]);
 
+  // The swipe hint: once, on phones only, when the pile is properly in view.
+  useEffect(() => {
+    const table = tableRef.current;
+    if (!table || reducedMotion || count < 2 || typeof IntersectionObserver === "undefined") return;
+    let timer: number | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        window.clearTimeout(timer);
+        if (!entry.isIntersecting || hintDone.current || !isPile()) return;
+        timer = window.setTimeout(() => {
+          if (hintDone.current) return;
+          hintDone.current = true;
+          // Drops the landing animation, so it can't replay when the hint ends.
+          setEntrance("laid");
+          setHinting(true);
+        }, HINT_DELAY_MS);
+      },
+      { threshold: 0.7 },
+    );
+    observer.observe(table);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [reducedMotion, count]);
+
   if (count === 0) return null;
 
-  const isPile = () => !window.matchMedia("(min-width: 768px)").matches;
+  const stopHint = () => {
+    hintDone.current = true;
+    setHinting(false);
+  };
   const move = (i: number, x: number, y: number) => setOffsets((o) => ({ ...o, [i]: { x, y } }));
 
   /** Sends the top print off to one side, then slides it back in underneath. */
   const flick = (dir: 1 | -1) => {
     if (flying.current || count < 2) return;
+    stopHint();
     flying.current = true;
     const top = order[order.length - 1];
     move(top, dir * 340, 0);
@@ -91,6 +130,7 @@ export default function PhotoTable({ photos, eyebrow, title }: Props) {
 
   const onPointerDown = (e: PointerEvent, i: number) => {
     if (e.button !== 0 || flying.current) return;
+    stopHint();
     const from = offsets[i] ?? { x: 0, y: 0 };
     grab.current = { x: e.clientX, y: e.clientY, fromX: from.x, fromY: from.y };
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -136,7 +176,7 @@ export default function PhotoTable({ photos, eyebrow, title }: Props) {
               onPointerMove={(e) => onPointerMove(e, i)}
               onPointerUp={(e) => onPointerUp(e, i)}
               onPointerCancel={() => onPointerCancel(i)}
-              className={`print ${held === i ? "print-held" : ""}`}
+              className={`print ${held === i ? "print-held" : ""} ${hinting && order[count - 1] === i ? "print-hint" : ""}`}
               style={
                 {
                   "--left": `${left}%`,
@@ -152,6 +192,14 @@ export default function PhotoTable({ photos, eyebrow, title }: Props) {
             </div>
           );
         })}
+
+        {hinting && (
+          <span aria-hidden="true" className="swipe-finger" onAnimationEnd={() => setHinting(false)}>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="white" stroke="#171717" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
+              <path d="M9 11.5V4.75a1.75 1.75 0 0 1 3.5 0V10l5.1 1a2.6 2.6 0 0 1 2.1 2.9l-.5 3.7A5 5 0 0 1 14.2 22h-1.6a5 5 0 0 1-3.9-1.9l-4-5a1.7 1.7 0 0 1 2.5-2.3L9 14.5z" />
+            </svg>
+          </span>
+        )}
       </div>
 
       {count > 1 && (
