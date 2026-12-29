@@ -15,13 +15,13 @@ const gallery = galleryData as GalleryData;
 /**
  * Events first: the offer, who has booked, guests enjoying it, the kinds of event,
  * the prices, then samples. Commissioning a drawing is the second door, at the end.
- * Nothing scrolls by itself: the guest photos are prints the visitor can play with.
+ * Only the logos scroll by themselves; the guest photos are prints to play with.
  */
 export default function Home() {
   return (
     <>
       <Hero />
-      <ClientLogos still />
+      <ClientLogos />
       <PhotoTable photos={gallery.eventPhotos} eyebrow={home.photosEyebrow} title={home.photosTitle} />
       <EventTypes />
       <PackagePrices />

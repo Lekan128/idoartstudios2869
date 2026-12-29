@@ -39,7 +39,7 @@ export default function Hero() {
           >
             {home.headlinePlain} <span className={bg ? "text-pink-500" : "text-pink-600"}>{home.headlineAccent}</span>
           </h1>
-          <p className={`mt-5 max-w-md text-lg font-medium sm:text-xl ${bg ? "text-neutral-200" : "text-neutral-700"}`}>{home.subheadline}</p>
+          <p className={`mt-5 max-w-md text-balance text-lg font-medium sm:text-xl ${bg ? "text-neutral-200" : "text-neutral-700"}`}>{home.subheadline}</p>
 
           {/* One job: book an event, with the price in plain sight. Ordering a drawing
               online is a quiet second door for everyone else. */}
@@ -59,13 +59,13 @@ export default function Hero() {
             <p className={`mt-4 text-sm font-semibold ${bg ? "text-neutral-200" : "text-neutral-700"}`}>{home.heroProof}</p>
           )}
           <p className={`mt-6 text-sm ${bg ? "text-neutral-300" : "text-neutral-600"}`}>
-            Just want one of yourself or a gift?{" "}
+            Want one for yourself?{" "}
             <Link
               to="/styles/"
               onClick={() => track("home_order_online_clicked")}
               className={`font-semibold underline decoration-pink-300 underline-offset-4 ${bg ? "text-white hover:text-pink-300" : "text-pink-700"}`}
             >
-              {home.orderOnlineLabel || "Order a caricature online"}
+              {home.orderOnlineLabel || "Order online"}
             </Link>
           </p>
         </div>

@@ -1,6 +1,6 @@
 {
   "plansTitle": "Choose your experience",
-  "plansHint": "Pick an experience, then tell us about your event. We'll confirm your date on WhatsApp.",
+  "plansHint": "Choose one. We confirm your date on WhatsApp.",
   "currency": "NGN",
   "plans": [
     {
@@ -61,7 +61,7 @@
         "Full-colour logo on artwork",
         "4×6 colour prints",
         "Table-stand frames",
-        "Digital copies within 24 hours",
+        "Digital copies at the event",
         "Digital brand usage rights"
       ],
       "images": [
@@ -99,7 +99,7 @@
         "Interactive entertainment",
         "Full-colour logo on artwork",
         "Live custom mug printing",
-        "Digital copies within 24 hours",
+        "Digital copies at the event",
         "Digital brand usage rights"
       ],
       "images": [
@@ -171,7 +171,7 @@
     },
     {
       "title": "You confirm",
-      "body": "Pay a 70% deposit to secure your date. The balance is due on or before the event date."
+      "body": "A 70% deposit secures your date. The balance is due on or before the event."
     },
     {
       "title": "We draw your guests live",
@@ -180,59 +180,55 @@
   ],
   "whyTitle": "Why event planners book us",
   "whatsappIntro": "Hello I Do Art Studios! I'd like to book live caricature for an event.",
-  "faqTitle": "Frequently asked questions",
+  "faqTitle": "Live caricature for events: your questions",
   "faqs": [
     {
-      "question": "How long does each caricature take, and how many guests can you draw?",
-      "answer": "A live digital caricature takes about 3–4 minutes per guest, depending on the artwork and event conditions. Each package above shows roughly how many guests to expect in two hours. For a larger gathering, tell us your guest count and event duration and we'll recommend a suitable arrangement."
+      "question": "How much does it cost to hire a live caricature artist in Nigeria?",
+      "answer": "Our live caricature packages start from ₦300,000 per hour, with a minimum of two hours, or ₦1,000,000 for a full event. The price depends on the package: hand-drawn, digital with prints, custom mugs or T-shirts. You pay for the package, not per guest."
     },
     {
-      "question": "What do you need from us to set up?",
-      "answer": "An allocated space for our setup, a reliable power source and four chairs. A visible, high-traffic spot works best, so guests can easily join in."
+      "question": "How many guests can a caricature artist draw at an event?",
+      "answer": "A digital caricature takes about 3–4 minutes per guest, depending on the artwork and event conditions. Each package above shows roughly how many guests to expect in two hours. For a bigger crowd, tell us your guest count and we'll recommend the right arrangement."
     },
     {
-      "question": "How early does your team arrive?",
-      "answer": "About one hour before the scheduled start, to set up and prepare."
+      "question": "Do guests get their caricatures at the event?",
+      "answer": "Yes. Guests get their copy as soon as the artwork is done. If your package includes prints, mugs or T-shirts, we print them at the event, so every guest goes home with their own caricature."
     },
     {
-      "question": "Do you charge per guest or per hour?",
-      "answer": "Neither: our bookings are package-based, not charged per guest. You book us for an agreed number of hours or for the full event."
-    },
-    {
-      "question": "What is the difference between an hourly and a full-event booking?",
-      "answer": "An hourly booking covers the hours we agree when you reserve, with a minimum of two hours. With a full-event booking, our team stays engaged throughout your event."
-    },
-    {
-      "question": "How do we secure our date?",
-      "answer": "Choose a package and send us your event details. We'll send a quotation or invoice, and a 70% deposit confirms your date. The remaining 30% is due on or before the event date."
-    },
-    {
-      "question": "Can you include our company logo or event theme?",
-      "answer": "Yes. We can work approved logos, event themes, brand colours and selected graphics into the artwork and presentation. It works especially well for corporate events and brand activations."
-    },
-    {
-      "question": "Do you print caricatures on mugs and T-shirts?",
-      "answer": "Yes. Platinum includes live mug printing and Platinum Wearable includes live T-shirt printing. Deluxe includes 4×6 colour prints."
-    },
-    {
-      "question": "Do guests receive their caricatures at the event?",
-      "answer": "Caricatures are created live, so guests watch theirs come to life. For prints, mugs and T-shirts, we confirm production and delivery arrangements when you book. Deluxe and Platinum also include digital copies within 24 hours."
+      "question": "What space and setup does a live caricature artist need?",
+      "answer": "Space for our setup, a reliable power source and four chairs. A busy, visible spot at your venue works best, so guests can watch and join in. We arrive about one hour early to set up."
     },
     {
       "question": "What types of events do you cover?",
-      "answer": "Corporate events and conferences, brand activations and product launches, weddings and engagements, birthdays and private parties, festivals, concerts and award ceremonies, and staff appreciation or team-building events."
+      "answer": "We provide live caricature entertainment for weddings, engagements, birthdays and private parties, corporate events and conferences, brand activations and product launches, festivals, concerts, award ceremonies, and staff appreciation or team-building events."
+    },
+    {
+      "question": "Can you add our company logo or wedding theme to the caricatures?",
+      "answer": "Yes. We can work approved logos, event themes, brand colours and graphics into the artwork, which makes each caricature a branded souvenir for corporate events, brand activations and weddings."
+    },
+    {
+      "question": "Do you print caricatures on mugs and T-shirts?",
+      "answer": "Yes, live at your event. The Platinum Experience includes custom caricature mugs, and the Platinum Wearable Experience includes caricature T-shirts. The Deluxe Experience includes 4×6 colour prints in table-stand frames."
+    },
+    {
+      "question": "What is the difference between an hourly and a full-event booking?",
+      "answer": "An hourly booking covers the hours we agree, with a minimum of two. With a full-event booking, our team stays throughout your event."
+    },
+    {
+      "question": "How do I book a caricature artist for my event?",
+      "answer": "Choose a package, fill in the short form on this page and send it on WhatsApp. We reply with availability and a quotation or invoice. A 70% deposit confirms your date, and the remaining 30% is due on or before the event date."
     },
     {
       "question": "Do you travel outside Lagos?",
-      "answer": "Yes. We are based in Lagos, work across Nigeria and consider international engagements. Transport and accommodation for events outside Lagos are listed separately in your quotation."
+      "answer": "Yes. We are based in Lagos and draw at events across Nigeria and internationally. Transport and accommodation outside Lagos are quoted separately."
     },
     {
-      "question": "Can we request a particular caricature style?",
-      "answer": "Our live caricatures are expressive, exaggerated and full of personality, made to entertain while keeping each guest recognisable. We keep to that signature style rather than drawing conventional portraits."
+      "question": "What style of caricature do you draw?",
+      "answer": "Spot-on caricatures: expressive, exaggerated and full of personality, while keeping each guest recognisable. It is our own signature style, not conventional portraits."
     },
     {
       "question": "What is live caricature entertainment?",
-      "answer": "Our artist draws your guests in real time during your event. They watch their caricature come to life, share the laughter and reactions, and get a personalised artwork to keep."
+      "answer": "A caricature artist draws your guests in real time during your event. They watch their caricature come to life, share the laughter with everyone around them, and keep the personalised artwork."
     }
   ]
 }

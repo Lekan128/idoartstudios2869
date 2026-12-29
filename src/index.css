@@ -16,7 +16,7 @@ h3 {
   font-family: var(--font-display);
 }
 
-/* Client-logo marquee (see components/layout/ClientLogos.tsx). The track holds two
+/* Client-logo marquee (see components/layout/ClientLogos.tsx). The track holds four
    identical copies of the logo row, so shifting it by exactly -50% lands back on
    a visually identical frame and the loop is seamless. */
 .marquee {
@@ -27,7 +27,7 @@ h3 {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 38s linear infinite;
+  animation: marquee-scroll 76s linear infinite;
 }
 
 .marquee:hover .marquee-track {

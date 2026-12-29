@@ -2,43 +2,43 @@
   "heroImage": "/images/uploads/pxl_20260924_172228363.jpg-1-.jpeg",
   "galleryTitle": "Drawn live at real events",
   "eyebrow": "MR. CARICATURE · I DO ART STUDIOS",
-  "packagesTitle": "Get a caricature drawn from your photo",
+  "packagesTitle": "Get a caricature from your photo",
   "heroCaption": "Meet Mr. Caricature!",
   "heroBackgroundImage": "/images/uploads/hero/hero-background.jpg",
-  "subheadline": "Turn your event into an unforgettable experience. We draw your guests in minutes, and they take the laugh home.",
+  "subheadline": "Your guests, drawn in minutes. Remembered for years.",
   "headlinePlain": "Live Caricature",
   "galleryEyebrow": "OUR GALLERY",
   "packagesEyebrow": "NOT PLANNING AN EVENT?",
   "headlineAccent": "Entertainment",
-  "orderOnlineLabel": "Order a caricature online",
-  "heroProof": "300+ events across Nigeria, the UK, France and Spain",
+  "orderOnlineLabel": "Order online",
+  "heroProof": "300+ events. 4 countries.",
   "eventTypesEyebrow": "FOR YOUR EVENT",
   "eventTypesTitle": "Entertainment first. Keepsake forever.",
   "eventTypes": [
     {
-      "title": "Weddings and parties",
-      "body": "Guests queue up, laugh together and leave with a portrait carrying your names, not another plastic souvenir.",
+      "title": "Wedding and party caricatures",
+      "body": "A portrait for every guest, with your names on it.",
       "image": "/images/uploads/events/caricature-wedding-monogram.jpg",
       "alt": "Wedding guest caricature with the couple's names, Seyi & Oruaro, on the artwork",
       "wholeImage": true
     },
     {
-      "title": "Corporate events",
-      "body": "An icebreaker for staff, clients and VIPs. Your logo sits on artwork they'll want to keep on their desk.",
+      "title": "Corporate event entertainment",
+      "body": "The icebreaker they keep. Your logo on every one.",
       "image": "/images/uploads/events/corporate-event-guest-caricature.jpg",
       "alt": "Smiling guest at a corporate event holding her caricature with the company logo on it",
       "wholeImage": false
     },
     {
       "title": "Brand activations",
-      "body": "Draw a crowd to your stand. Guests watch their caricature go onto a mug or T-shirt, then wear your brand home.",
+      "body": "Draw a crowd. Send your brand home on a mug or T-shirt.",
       "image": "/images/uploads/event-plans/platinum-wearable.jpg",
       "alt": "Guest at a Legend Extra Stout activation wearing a T-shirt printed with her caricature",
       "wholeImage": false
     }
   ],
   "pricesEyebrow": "PACKAGES & PRICES",
-  "pricesTitle": "Pick the experience that fits your event",
+  "pricesTitle": "Live caricature packages",
   "photosEyebrow": "REAL GUESTS, REAL EVENTS",
   "photosTitle": "Look who got drawn"
 }

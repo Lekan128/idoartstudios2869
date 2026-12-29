@@ -123,7 +123,7 @@ export default function PhotoTable({ photos, eyebrow, title }: Props) {
   return (
     <section className="overflow-hidden bg-white pt-14 sm:pt-16">
       <SectionHeading eyebrow={eyebrow} title={title} />
-      <p className="mt-2 hidden px-4 text-center text-sm text-neutral-600 md:block">Go on, move the photos around.</p>
+      <p className="mt-2 hidden px-4 text-center text-sm text-neutral-600 md:block">Go on, move them.</p>
 
       <div ref={tableRef} className={`photo-table relative mx-auto mt-8 max-w-6xl ${entrance}`}>
         {prints.map((photo, i) => {
