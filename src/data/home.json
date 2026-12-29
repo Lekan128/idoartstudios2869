@@ -80,6 +80,10 @@
     {
       "label": "Award nights",
       "formType": "Other"
+    },
+    {
+      "label": "Something else",
+      "formType": "Other"
     }
   ],
   "faqTitle": "Live caricature questions",
