@@ -50,14 +50,14 @@ export default function Contact() {
   }, []);
 
   const channels: Channel[] = [];
-  if (site.whatsappNumber) {
+  if (site.phoneNumber) {
     channels.push({
       key: "phone",
-      label: "Phone & WhatsApp",
-      value: formatPhone(site.whatsappNumber),
+      label: "Phone",
+      value: formatPhone(site.phoneNumber),
       href: telLink(site),
       icon: <PhoneIcon />,
-      extra: (
+      extra: site.whatsappNumber && (
         <a
           href={whatsappChatLink(site)}
           target="_blank"
@@ -66,7 +66,7 @@ export default function Contact() {
           className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-pink-700 underline-offset-4 hover:underline"
         >
           <WhatsAppIcon size={14} />
-          Chat on WhatsApp
+          WhatsApp {formatPhone(site.whatsappNumber)}
         </a>
       ),
     });

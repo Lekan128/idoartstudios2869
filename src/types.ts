@@ -10,6 +10,8 @@ export interface SiteData {
   nav: NavLink[];
   bookEventUrl: string;
   bookEventLabel: string;
+  /** For calls. WhatsApp has its own number. */
+  phoneNumber: string;
   whatsappNumber: string;
   contactEmail: string;
   instagramUrl: string;

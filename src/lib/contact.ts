@@ -14,7 +14,7 @@ export function instagramHandle(url: string): string {
 }
 
 export function telLink(site: SiteData): string {
-  return `tel:+${site.whatsappNumber.replace(/\D/g, "")}`;
+  return `tel:+${site.phoneNumber.replace(/\D/g, "")}`;
 }
 
 export function whatsappChatLink(site: SiteData): string {

@@ -97,7 +97,7 @@ export default function VideoPopup() {
   const openedByVisitor = useRef(false);
   const [soundOn, setSoundOn] = useState(false);
   // True while something the popup must not cover is on screen: a page's own reaction
-  // video, or the homepage's package cards (on phones it would catch their taps). It
+  // video, the homepage's package cards or the footer's phone number. It
   // steps out of the way — still loaded, so it doesn't restart.
   const [makingWay, setMakingWay] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -125,7 +125,7 @@ export default function VideoPopup() {
   // Step out of the way of those sections while they're on screen.
   useEffect(() => {
     if (mode === "waiting") return;
-    const sections = ["reaction-video", "prices"].map((id) => document.getElementById(id)).filter((el) => el !== null);
+    const sections = ["reaction-video", "prices", "contact"].map((id) => document.getElementById(id)).filter((el) => el !== null);
     if (sections.length === 0 || typeof IntersectionObserver === "undefined") return;
     const visible = new Set<Element>();
     const observer = new IntersectionObserver(

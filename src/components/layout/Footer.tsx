@@ -34,11 +34,11 @@ export default function Footer() {
           </div>
 
           <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 md:justify-start">
-            {site.whatsappNumber && (
+            {site.phoneNumber && (
               <li>
                 <a href={telLink(site)} className="inline-flex items-center gap-1.5 hover:text-pink-600">
                   <PhoneIcon size={15} className="text-pink-600" />
-                  {formatPhone(site.whatsappNumber)}
+                  {formatPhone(site.phoneNumber)}
                 </a>
               </li>
             )}

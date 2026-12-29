@@ -57,6 +57,13 @@ collections:
               hint: "Where every Book an Event button goes. /spot-on-caricature/#plans opens the event page at the plans (edit them under 'Event Plans & Booking Form'). A full URL (e.g. a Google Form) opens in a new tab instead.",
             }
           - {
+              label: "Calling Number (with country code, e.g. +234...)",
+              name: "phoneNumber",
+              widget: "string",
+              required: false,
+              hint: "Shown in the footer and on the Contact page. WhatsApp uses the number below.",
+            }
+          - {
               label: "WhatsApp Number (with country code, e.g. +234...)",
               name: "whatsappNumber",
               widget: "string",
