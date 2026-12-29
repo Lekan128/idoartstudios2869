@@ -82,7 +82,12 @@ function Logo({ name, logo, url, scale }: ClientLogo) {
   return <span className="flex shrink-0 items-center">{img}</span>;
 }
 
-export default function ClientLogos() {
+interface Props {
+  /** Every logo in view and standing still, for pages where something else already moves. */
+  still?: boolean;
+}
+
+export default function ClientLogos({ still = false }: Props) {
   const items = clients.items ?? [];
   if (items.length === 0) return null;
 
@@ -92,6 +97,16 @@ export default function ClientLogos() {
         {clients.title}
       </h2>
 
+      {still ? (
+        <ul className="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-4 sm:gap-x-12 sm:gap-y-5">
+          {items.map((client) => (
+            <li key={client.name} className="flex h-[52px] items-center sm:h-16">
+              <Logo {...client} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+      <>
       {/* The track is duplicated so the -50% translate loops seamlessly; the copy
           is hidden from assistive tech and the marquee stops for reduced-motion
           users, who get a normal horizontal scroll instead. */}
@@ -111,6 +126,8 @@ export default function ClientLogos() {
           ))}
         </div>
       </div>
+      </>
+      )}
     </section>
   );
 }

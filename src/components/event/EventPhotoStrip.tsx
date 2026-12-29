@@ -5,22 +5,19 @@ interface Props {
   photos: GalleryItem[];
   /** Names the row for screen readers. */
   label: string;
-  /** Smaller photos, for the event page, where the prices must stay close by. */
-  compact?: boolean;
 }
 
 /**
- * Guests with their caricatures, in one edge-to-edge row. With a mouse it drifts
+ * Guests with their caricatures, in one edge-to-edge row on the event page, kept
+ * small so the prices stay close by. With a mouse it drifts
  * slowly, pausing on hover or with the button; on phones, and for anyone who has
  * asked for less motion, it stands still and is swiped (see .photo-strip in
  * index.css). It's atmosphere, so nothing here is needed to book: people tend to
  * miss whatever a moving row says.
  */
-export default function EventPhotoStrip({ photos, label, compact = false }: Props) {
+export default function EventPhotoStrip({ photos, label }: Props) {
   const [paused, setPaused] = useState(false);
   if (!photos?.length) return null;
-
-  const size = compact ? "w-32 sm:w-52" : "w-52 sm:w-72";
 
   return (
     <div className="relative">
@@ -34,7 +31,7 @@ export default function EventPhotoStrip({ photos, label, compact = false }: Prop
               className={`shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4 ${copy === 1 ? "photo-strip-copy" : "flex"}`}
             >
               {photos.map((photo) => (
-                <li key={photo.image} className={`${size} aspect-[3/4] shrink-0 snap-start overflow-hidden rounded-2xl bg-pink-50`}>
+                <li key={photo.image} className="aspect-[3/4] w-32 sm:w-52 shrink-0 snap-start overflow-hidden rounded-2xl bg-pink-50">
                   <img
                     src={photo.image}
                     alt={copy === 1 ? "" : photo.alt}

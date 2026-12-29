@@ -12,9 +12,8 @@
   "headlineAccent": "Entertainment",
   "orderOnlineLabel": "Order a caricature online",
   "heroProof": "300+ events across Nigeria, the UK, France and Spain",
-  "photosLabel": "Guests with their caricatures at our events",
   "eventTypesEyebrow": "FOR YOUR EVENT",
-  "eventTypesTitle": "Give your guests something to talk about",
+  "eventTypesTitle": "Entertainment first. Keepsake forever.",
   "eventTypes": [
     {
       "title": "Weddings and parties",
@@ -39,5 +38,7 @@
     }
   ],
   "pricesEyebrow": "PACKAGES & PRICES",
-  "pricesTitle": "Pick the experience that fits your event"
+  "pricesTitle": "Pick the experience that fits your event",
+  "photosEyebrow": "REAL GUESTS, REAL EVENTS",
+  "photosTitle": "Look who got drawn"
 }

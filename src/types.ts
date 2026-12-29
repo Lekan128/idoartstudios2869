@@ -33,8 +33,9 @@ export interface HomeData {
   packagesTitle: string;
   /** One line of proof under the hero buttons, e.g. how many events we've covered. */
   heroProof?: string;
-  /** Screen-reader name of the moving row of guest photos. */
-  photosLabel: string;
+  /** Heading of the guest photos on the table. */
+  photosEyebrow: string;
+  photosTitle: string;
   eventTypesEyebrow: string;
   eventTypesTitle: string;
   eventTypes: HomeEventType[];
@@ -57,7 +58,7 @@ export interface GalleryItem {
 }
 
 export interface GalleryData {
-  /** The moving row of guests, on the homepage and the event page. */
+  /** Guests with their caricatures: prints on the homepage, a row on the event page. */
   eventPhotos: GalleryItem[];
   /** The homepage gallery: artwork and keepsakes from events. */
   items: GalleryItem[];

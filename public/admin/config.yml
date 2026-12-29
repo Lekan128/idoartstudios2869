@@ -165,7 +165,8 @@ collections:
               required: false,
             }
           - { label: "Hero — Proof Line", name: "heroProof", widget: "string", required: false, hint: 'Shown under the button, e.g. "300+ events across Nigeria, the UK, France and Spain".' }
-          - { label: "Guest Photos — Description", name: "photosLabel", widget: "string", hint: "Read out to blind visitors. The photos are edited under Gallery." }
+          - { label: "Guest Photos — Eyebrow", name: "photosEyebrow", widget: "string" }
+          - { label: "Guest Photos — Title", name: "photosTitle", widget: "string", hint: "The photos are edited under Gallery." }
           - { label: "Kinds of Event — Eyebrow", name: "eventTypesEyebrow", widget: "string" }
           - { label: "Kinds of Event — Title", name: "eventTypesTitle", widget: "string" }
           - label: "Kinds of Event"
@@ -285,11 +286,11 @@ collections:
         name: "gallery"
         file: "src/data/gallery.json"
         fields:
-          - label: "Moving Guest Photos"
+          - label: "Guest Photos"
             name: "eventPhotos"
             widget: "list"
             summary: "{{fields.alt}}"
-            hint: "Happy guests holding their caricatures, on the homepage and event page. Use at least 9 portrait photos."
+            hint: "Happy guests holding their caricatures, on the homepage (the first 9) and event page. Use at least 9 portrait photos."
             fields:
               - { label: "Photo", name: "image", widget: "image" }
               - { label: "Alt Text (describe the photo)", name: "alt", widget: "string" }
@@ -706,7 +707,7 @@ collections:
   - name: "clients"
     label: "Companies We've Worked With"
     files:
-      - label: "Footer Logo Carousel"
+      - label: "Client Logos"
         name: "clients"
         file: "src/data/clients.json"
         fields:
@@ -720,7 +721,7 @@ collections:
             name: "items"
             widget: "list"
             summary: "{{fields.name}}"
-            hint: "Logos scroll automatically in the footer. Each logo is sized to the same visual area whatever its shape, so wide and square logos look equally big. For the cleanest look, crop the image tight to the logo (no empty margin around it). Leave this list empty to hide the whole section."
+            hint: "Logos stand still near the top of the homepage and scroll in the footer of other pages. Each logo is sized to the same visual area whatever its shape, so wide and square logos look equally big. For the cleanest look, crop the image tight to the logo (no empty margin around it). Leave this list empty to hide the whole section."
             fields:
               - {
                   label: "Company Name",

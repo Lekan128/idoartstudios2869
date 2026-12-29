@@ -88,6 +88,66 @@ h3 {
   }
 }
 
+/* Guest photos as prints (see components/home/PhotoTable.tsx): a pile on phones,
+   spread over a table from md up. */
+.photo-table {
+  height: 23rem;
+}
+
+.print {
+  position: absolute;
+  left: calc(50% - 7.5rem);
+  top: 0.5rem;
+  width: 15rem;
+  padding: 0.5rem 0.5rem 1.25rem;
+  background: white;
+  border-radius: 0.25rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2), 0 8px 20px rgb(0 0 0 / 0.12);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 200ms ease-out;
+}
+
+.print-held {
+  cursor: grabbing;
+  scale: 1.06;
+  /* Follows the finger exactly; only the lift is eased. */
+  transition: scale 200ms ease-out;
+}
+
+.photo-table.waiting .print {
+  opacity: 0;
+}
+
+.photo-table.tossed .print {
+  animation: print-toss 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay) backwards;
+}
+
+@keyframes print-toss {
+  from {
+    opacity: 0;
+    translate: var(--from) -30vh;
+    rotate: 40deg;
+  }
+}
+
+@media (min-width: 768px) {
+  .photo-table {
+    height: auto;
+    aspect-ratio: 9 / 5;
+    width: calc(100% - 3rem);
+  }
+
+  .print {
+    left: var(--left);
+    top: var(--top);
+    width: 19%;
+  }
+}
+
 /* Homepage option cards (see components/home/StyleOptions.tsx): each drawing zooms
    in and back out once, in turn, when the cards first scroll into view. No fill
    mode, so once it ends the image is static and the hover zoom works as normal. */
@@ -219,6 +279,10 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .print {
+    transition: none;
+  }
+
   .lightbox-enter {
     animation: none;
   }

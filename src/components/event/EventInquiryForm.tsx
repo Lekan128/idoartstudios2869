@@ -368,7 +368,7 @@ export default function EventInquiryForm({ data, site, plan, onPlanChange }: Pro
             id="event-notes"
             name="notes"
             rows={2}
-            placeholder="Start time, how many hours, the theme…"
+            placeholder="Guest count, start time, how many hours, the theme…"
             value={fields.notes}
             onChange={(e) => set("notes", e.target.value)}
             className={`${inputClass} border-pink-200`}

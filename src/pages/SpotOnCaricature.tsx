@@ -50,7 +50,7 @@ export default function SpotOnCaricature() {
       </div>
 
       <div className="mt-6 sm:mt-8">
-        <EventPhotoStrip photos={gallery.eventPhotos} label={page.photosLabel} compact />
+        <EventPhotoStrip photos={gallery.eventPhotos} label={page.photosLabel} />
       </div>
 
       <section id="plans" aria-labelledby="plans-title" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-10 sm:px-6 sm:pt-12">

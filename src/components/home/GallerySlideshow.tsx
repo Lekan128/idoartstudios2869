@@ -31,11 +31,9 @@ interface Props {
   items: GalleryItem[];
   eyebrow: string;
   title: string;
-  /** 3:4 frames for event photos and prints; square otherwise. */
-  portrait?: boolean;
 }
 
-export default function GallerySlideshow({ items: gallery, eyebrow, title, portrait = false }: Props) {
+export default function GallerySlideshow({ items: gallery, eyebrow, title }: Props) {
   /*
    * The set is repeated so the row can scroll forever in one direction: when it
    * drifts into the second copy, it jumps back by exactly one set — identical
@@ -196,7 +194,7 @@ export default function GallerySlideshow({ items: gallery, eyebrow, title, portr
               key={i}
               // Only the first copy is announced; the rest exist to make the loop seamless.
               aria-hidden={copy > 0 || undefined}
-              className={`${portrait ? "aspect-[3/4]" : "aspect-square"} w-[70%] max-w-64 flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-pink-100 bg-pink-50 sm:w-60 sm:max-w-none`}
+              className="aspect-square w-[70%] max-w-64 flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-pink-100 bg-pink-50 sm:w-60 sm:max-w-none"
             >
               <img src={item.image} alt={copy > 0 ? "" : item.alt} className="h-full w-full object-cover" loading="lazy" />
             </div>
