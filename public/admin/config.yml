@@ -176,6 +176,9 @@ collections:
               - { label: "Drawing — Alt Text", name: "drawingAlt", widget: "string" }
               - { label: "Guest Photo (portrait)", name: "photo", widget: "image" }
               - { label: "Guest Photo — Alt Text", name: "photoAlt", widget: "string" }
+              - { label: "Drawing Sits At", name: "drawingSide", widget: "select", options: [{ label: "Bottom left", value: "left" }, { label: "Bottom right", value: "right" }], default: "left" }
+              - { label: "Arrow Tip — Across (%)", name: "pointX", widget: "number", value_type: "float", min: 0, max: 100, default: 50, hint: "Where the arrow points on the photo: 0 is the left edge, 100 the right." }
+              - { label: "Arrow Tip — Down (%)", name: "pointY", widget: "number", value_type: "float", min: 0, max: 100, default: 50, hint: "0 is the top edge, 100 the bottom." }
           - label: "Kinds of Event"
             name: "eventTypes"
             widget: "list"

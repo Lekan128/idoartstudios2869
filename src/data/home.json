@@ -37,7 +37,10 @@
       "drawing": "/images/uploads/events/caricature-stanbic-ibtc-corporate-event.webp",
       "drawingAlt": "Live caricature of a guest holding a bank card, with the Stanbic IBTC logo",
       "photo": "/images/uploads/events/corporate-event-guest-caricature.webp",
-      "photoAlt": "The same guest smiling and holding her printed caricature at the event"
+      "photoAlt": "The same guest smiling and holding her printed caricature at the event",
+      "drawingSide": "left",
+      "pointX": 7,
+      "pointY": 40
     },
     {
       "title": "Legend Extra Stout activation",
@@ -45,7 +48,10 @@
       "drawing": "/images/uploads/events/caricature-legend-brand-activation.webp",
       "drawingAlt": "Live caricature of a guest drinking a bottle of Legend, with the Legend Extra Stout logo",
       "photo": "/images/uploads/events/brand-activation-guest-caricature-tshirt.webp",
-      "photoAlt": "The same guest holding up a T-shirt printed with his caricature at the event"
+      "photoAlt": "The same guest holding up a T-shirt printed with his caricature at the event",
+      "drawingSide": "right",
+      "pointX": 52,
+      "pointY": 84
     }
   ],
   "eventTypesMore": "Also birthdays, conferences, product launches, festivals and award nights.",

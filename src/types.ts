@@ -54,6 +54,11 @@ export interface DrawingPair {
   drawingAlt: string;
   photo: string;
   photoAlt: string;
+  /** Which bottom corner of the photo the drawing overlaps. */
+  drawingSide: "left" | "right";
+  /** Where the arrow lands on the photo, as a % from its left and top. */
+  pointX: number;
+  pointY: number;
 }
 
 export interface GalleryItem {
