@@ -1,19 +1,12 @@
 import { Link } from "react-router-dom";
 import homeData from "../../data/home.json";
 import siteData from "../../data/site.json";
-import bookingData from "../../data/event-booking.json";
-import type { EventBookingData, HomeData, SiteData } from "../../types";
+import type { HomeData, SiteData } from "../../types";
 import BookEventLink from "../layout/BookEventLink";
-import { formatRate } from "../../lib/event";
 import { track } from "../../lib/analytics";
 
 const home = homeData as HomeData;
 const site = siteData as SiteData;
-const booking = bookingData as EventBookingData;
-
-/** The lowest per-hour price, so the hero's "from" always matches the packages. */
-const hourlyPrices = booking.plans.filter((p) => p.hourly.unit === "hour" && p.hourly.price > 0).map((p) => p.hourly.price);
-const fromPrice = hourlyPrices.length ? formatRate(booking, Math.min(...hourlyPrices)) : null;
 
 export default function Hero() {
   const bg = home.heroBackgroundImage;
@@ -41,8 +34,8 @@ export default function Hero() {
           </h1>
           <p className={`mt-5 max-w-md text-balance text-lg font-medium sm:text-xl ${bg ? "text-neutral-200" : "text-neutral-700"}`}>{home.subheadline}</p>
 
-          {/* One job: book an event, with the price in plain sight. Ordering a drawing
-              online is a quiet second door for everyone else. */}
+          {/* One job: book an event. The prices are further down this page and one tap
+              away behind the button. Ordering a drawing online is a quiet second door for everyone else. */}
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
             <BookEventLink
               placement="hero"
@@ -51,9 +44,6 @@ export default function Hero() {
               {site.bookEventLabel}
               <span aria-hidden="true">→</span>
             </BookEventLink>
-            {fromPrice && (
-              <p className={`text-base font-semibold ${bg ? "text-white" : "text-neutral-900"}`}>From {fromPrice} per hour</p>
-            )}
           </div>
           {home.heroProof && (
             <p className={`mt-4 text-sm font-semibold ${bg ? "text-neutral-200" : "text-neutral-700"}`}>{home.heroProof}</p>

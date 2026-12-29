@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import pageData from "../data/spot-on-caricature.json";
 import bookingData from "../data/event-booking.json";
 import siteData from "../data/site.json";
@@ -11,6 +12,7 @@ import EventPhotoStrip from "../components/event/EventPhotoStrip";
 import PlanDetails from "../components/event/PlanDetails";
 import type { EventBookingData, GalleryData, ServicePageData, SiteData } from "../types";
 import { track } from "../lib/analytics";
+import { useHydrated } from "../lib/hydration";
 import { scrollToId } from "../lib/scroll";
 
 const page = pageData as ServicePageData;
@@ -24,7 +26,13 @@ const gallery = galleryData as GalleryData;
  * and brings the form into view; the reassurance follows for anyone still deciding.
  */
 export default function SpotOnCaricature() {
-  const [plan, setPlan] = useState("");
+  // What the visitor picked here, or null while they haven't.
+  const [picked, setPlan] = useState<string | null>(null);
+  // A homepage package card links here with ?plan=… so the form opens with it chosen.
+  // Only once hydrated: the first render must match the prerendered page.
+  const [params] = useSearchParams();
+  const linkedPlan = useHydrated() ? booking.plans.find((p) => p.id === params.get("plan"))?.id : undefined;
+  const plan = picked ?? linkedPlan ?? "";
   // The plan whose details are open, and which photo to show first.
   const [viewing, setViewing] = useState<{ planId: string; start: number } | null>(null);
   const viewingPlan = viewing ? booking.plans.find((p) => p.id === viewing.planId) : undefined;

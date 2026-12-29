@@ -3,7 +3,8 @@ import homeData from "../../data/home.json";
 import bookingData from "../../data/event-booking.json";
 import siteData from "../../data/site.json";
 import type { EventBookingData, HomeData, SiteData } from "../../types";
-import { cardRates, formatRate } from "../../lib/event";
+import { track } from "../../lib/analytics";
+import { cardRates, formatRate, shortPlanName } from "../../lib/event";
 import BookEventLink from "../layout/BookEventLink";
 import SectionHeading from "./SectionHeading";
 
@@ -13,7 +14,7 @@ const site = siteData as SiteData;
 
 /**
  * Every event package with its prices, on the homepage: price is what buyers look
- * for first. Read from the same data as the event page, so the two always agree.
+ * for first. Each card opens the booking form with that package chosen. Read from the same data as the event page, so the two always agree.
  */
 export default function PackagePrices() {
   return (
@@ -21,8 +22,17 @@ export default function PackagePrices() {
       <SectionHeading eyebrow={home.pricesEyebrow} title={home.pricesTitle} />
       <ul className="mx-auto mt-10 grid max-w-6xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         {booking.plans.map((plan) => (
-          <li key={plan.id} className="flex flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-pink-100">
-            <h3 className="text-lg font-bold leading-tight text-neutral-900">{plan.name}</h3>
+          <li key={plan.id} className="group relative flex flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-pink-100 transition-shadow focus-within:ring-2 focus-within:ring-pink-500 hover:shadow-md hover:ring-pink-300">
+            <h3 className="text-lg font-bold leading-tight text-neutral-900">
+              {/* Stretched over the whole card, so a tap anywhere on it counts. */}
+              <Link
+                to={`/spot-on-caricature/?plan=${plan.id}#event-booking`}
+                onClick={() => track("home_package_clicked", { plan: plan.id })}
+                className="outline-none after:absolute after:inset-0 after:rounded-2xl"
+              >
+                {plan.name}
+              </Link>
+            </h3>
             <p className="mb-4 mt-1 text-sm text-neutral-600">{plan.tagline}</p>
             <dl className="mt-auto divide-y divide-pink-100 border-t border-pink-100 text-sm">
               {cardRates(plan).map((rate) => (
@@ -35,6 +45,9 @@ export default function PackagePrices() {
                 </div>
               ))}
             </dl>
+            <p aria-hidden="true" className="mt-3 text-sm font-bold text-pink-700 underline-offset-4 group-hover:underline">
+              Book {shortPlanName(plan)} →
+            </p>
           </li>
         ))}
       </ul>
